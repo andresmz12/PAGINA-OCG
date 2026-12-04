@@ -100,16 +100,19 @@ section{padding:88px 0}
 .lead{font-size:18px;color:var(--text);margin-top:14px;max-width:640px}
 .gray{background:var(--soft)}
 
-.quick{padding:72px 0 40px}
-.qgrid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.qitem{padding:30px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:block}
-.qitem:hover{background:var(--soft)}
-.qitem .ico{width:36px;height:36px;color:var(--brand);margin-bottom:16px;stroke-width:1.4}
-.qitem h3{font-size:18px;margin-bottom:6px}
-.qitem p{font-size:14px;color:var(--mute);margin-bottom:14px}
-.qitem span{font-size:14px;font-weight:700;color:var(--brand)}
-@media(max-width:900px){.qgrid{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.qgrid{grid-template-columns:1fr}}
+.quick{padding:56px 0 24px}
+.qbar{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.qitem{display:flex;align-items:center;gap:16px;padding:22px 24px;border-left:1px solid var(--line);position:relative}
+.qitem:first-child{border-left:0;padding-left:0}
+.qitem:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.qitem:hover:after{transform:scaleX(1)}
+.qitem .ico{width:34px;height:34px;color:var(--brand);stroke-width:1.4;flex:none}
+.qitem h3{font-size:16px}
+.qitem p{font-size:13px;color:var(--mute)}
+.qitem .arr{margin-left:auto;color:var(--brand);font-weight:700;transition:transform .2s}
+.qitem:hover .arr{transform:translateX(4px)}
+@media(max-width:900px){.qbar{grid-template-columns:1fr 1fr}.qitem{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+@media(max-width:520px){.qbar{grid-template-columns:1fr}}
 
 .split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .split.rev .media{order:2}
@@ -120,11 +123,17 @@ section{padding:88px 0}
 .list li{padding:12px 0 12px 30px;border-bottom:1px solid var(--line);position:relative}
 .list li:before{content:"";position:absolute;left:4px;top:19px;width:12px;height:7px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
 
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
-@media(max-width:900px){.svc-grid{grid-template-columns:1fr}}
-.svc{background:#fff;border-top:4px solid var(--brand);padding:30px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.svc h3{font-size:20px;margin-bottom:10px}
-.svc p{font-size:15px;margin-bottom:18px}
+.svc-list{margin-top:48px;border-top:2px solid var(--ink)}
+.svc-row{display:grid;grid-template-columns:64px 1fr 1.4fr 200px;gap:24px;align-items:center;padding:30px 20px;border-bottom:1px solid #cfcfcf;transition:background .2s}
+.svc-row .n{font-size:14px;font-weight:700;color:var(--mute)}
+.svc-row h3{font-size:24px;letter-spacing:-.3px;transition:color .2s}
+.svc-row p{font-size:15px;color:var(--text)}
+.svc-row .go{justify-self:end;font-weight:700;font-size:14px;color:var(--brand);display:flex;align-items:center;gap:10px}
+.svc-row .go i{width:40px;height:40px;border:1.5px solid var(--brand);border-radius:50%;display:grid;place-items:center;font-style:normal;transition:.2s}
+.svc-row:hover{background:#fff}
+.svc-row:hover h3{color:var(--brand)}
+.svc-row:hover .go i{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(max-width:900px){.svc-row{grid-template-columns:40px 1fr;gap:8px 16px;padding:24px 0}.svc-row p,.svc-row .go{grid-column:2}.svc-row .go{justify-self:start}}
 
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;counter-reset:s}
 .step{padding:0 24px 0 0;counter-increment:s;position:relative}
@@ -135,30 +144,41 @@ section{padding:88px 0}
 @media(max-width:900px){.steps{grid-template-columns:1fr 1fr;row-gap:36px}.step:after{display:none}}
 
 /* reviews */
-.rev-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.score{display:flex;align-items:center;gap:14px}
-.score b{font-size:44px;font-weight:900;color:var(--ink)}
-.stars{display:flex;gap:2px}.stars svg{width:18px;height:18px;fill:var(--accent)}
-.rev-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/3);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding-bottom:8px;scrollbar-width:thin}
-@media(max-width:900px){.rev-track{grid-auto-columns:85%}}
-.rv{scroll-snap-align:start;min-width:0;background:#fff;border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:16px}
-.rv q{font-size:16px;color:var(--ink);quotes:none;flex:1}
-.who{display:flex;align-items:center;gap:12px;font-size:14px}
-.av{width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700}
+.rv-wrap{display:grid;grid-template-columns:320px 1fr;gap:80px;align-items:start}
+@media(max-width:900px){.rv-wrap{grid-template-columns:1fr;gap:40px}}
+.rv-sum{border-top:2px solid var(--ink);padding-top:28px}
+.rv-sum b{display:block;font-size:80px;font-weight:900;line-height:1;color:var(--ink);letter-spacing:-2px}
+.rv-sum .qmeta{margin-top:10px}
+.stars{display:flex;gap:3px}.stars svg{width:20px;height:20px;fill:var(--accent)}
+.rv-stage{min-width:0}
+.rev-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rev-track::-webkit-scrollbar{display:none}
+.rv{scroll-snap-align:start;min-width:0;position:relative;padding-left:72px}
+.rv:before{content:"\201C";position:absolute;left:0;top:-24px;font:900 120px/1 Georgia,serif;color:var(--accent)}
+.rv q{display:block;font-size:clamp(20px,2.3vw,28px);line-height:1.4;color:var(--ink);quotes:none;font-weight:400;letter-spacing:-.2px}
+.who{display:flex;align-items:center;gap:14px;margin-top:28px;font-size:15px}
 .who b{display:block;color:var(--ink)}
 .who span{color:var(--mute)}
-.tag-ej{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:#fff4d6;color:#8a5a00;padding:2px 8px;border-radius:2px;align-self:flex-start}
+.who .stars{margin-left:auto}
+.av{width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.tag-ej{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:#fff4d6;color:#8a5a00;padding:2px 8px;margin-bottom:14px}
+.rv-ctrl{display:flex;align-items:center;gap:20px;margin-top:40px;padding-left:72px}
+.rv-count{font-size:14px;font-weight:700;color:var(--ink);min-width:60px}
+.rv-bar{flex:1;height:2px;background:var(--line);position:relative}
+.rv-bar i{position:absolute;left:0;top:0;height:100%;background:var(--ink);transition:width .3s}
 .rev-nav{display:flex;gap:8px}
-.rev-nav button{width:44px;height:44px;border:1px solid var(--ink);background:#fff;cursor:pointer;border-radius:50%;display:grid;place-items:center}
+.rev-nav button{width:48px;height:48px;border:1.5px solid var(--ink);background:#fff;cursor:pointer;border-radius:50%;font-size:18px}
 .rev-nav button:hover{background:var(--ink);color:#fff}
+@media(max-width:600px){.rv,.rv-ctrl{padding-left:0}.rv:before{position:static;display:block;height:50px}}
 
 /* coverage */
 .cov{background:var(--brand);color:#fff}
 .cov .h2,.cov h3{color:#fff}
 .cov .lead{color:#d6deea}
-.countries{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.15);margin-top:40px;border:1px solid rgba(255,255,255,.15)}
-.countries div{background:var(--brand);padding:18px 20px;font-weight:500}
-@media(max-width:700px){.countries{grid-template-columns:1fr 1fr}}
+.countries{columns:4;column-gap:48px;margin-top:44px}
+.countries div{break-inside:avoid;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:17px;display:flex;justify-content:space-between}
+.countries div:after{content:"→";color:var(--accent)}
+@media(max-width:900px){.countries{columns:2}}
 
 /* faq */
 .faq{max-width:860px}
@@ -198,19 +218,36 @@ footer a:hover{color:#fff}
 .chat-btn{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--brand);color:#fff;border:0;border-radius:30px;padding:12px 20px 12px 14px;font:700 15px Roboto,sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 .chat-btn .dot{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--brand);display:grid;place-items:center;position:relative}
 .chat-btn .dot:after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#1fa64a;border:2px solid var(--brand)}
-.chat{position:fixed;right:24px;bottom:92px;z-index:60;width:360px;max-width:calc(100vw - 32px);background:#fff;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.25);overflow:hidden;display:none}
-.chat.open{display:block}
-.chat-h{background:var(--brand);color:#fff;padding:18px 20px;display:flex;gap:12px;align-items:center}
-.chat-h .av{background:var(--accent)}
-.chat-h b{display:block}
+.chat{position:fixed;right:24px;bottom:92px;z-index:60;width:380px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 120px);background:#fff;border-radius:8px;box-shadow:0 12px 48px rgba(0,0,0,.28);overflow:hidden;display:none;flex-direction:column}
+.chat.open{display:flex}
+@media(max-width:520px){.chat{right:12px;bottom:84px}}
+.chat-h{background:var(--brand);color:#fff;padding:16px 18px;display:flex;gap:12px;align-items:center;flex:none}
+.chat-h .av{background:var(--accent);position:relative}
+.chat-h .av:after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#1fa64a;border:2px solid var(--brand)}
+.chat-h b{display:block;font-size:15px}
 .chat-h small{color:#cfe0ff;font-size:12px}
-.chat-h button{margin-left:auto;background:none;border:0;color:#fff;font-size:24px;cursor:pointer;line-height:1}
-.chat-b{padding:18px;background:var(--soft)}
-.bubble{background:#fff;border:1px solid var(--line);padding:12px 14px;border-radius:2px 12px 12px 12px;font-size:14px;color:var(--ink);margin-bottom:14px;max-width:90%}
-.opts{display:flex;flex-direction:column;gap:8px}
-.opts button{background:#fff;border:1px solid var(--brand);color:var(--brand);padding:11px 14px;border-radius:20px;font:500 14px Roboto,sans-serif;cursor:pointer;text-align:left}
+.chat-h button{margin-left:auto;background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1}
+.chat-b{flex:1;overflow-y:auto;padding:18px 16px;background:#f2f3f5;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;padding:10px 13px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+.msg.bot{align-self:flex-start;background:#fff;color:var(--ink);border-radius:2px 14px 14px 14px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.msg.me{align-self:flex-end;background:var(--brand);color:#fff;border-radius:14px 2px 14px 14px}
+.msg-t{font-size:11px;color:var(--mute);align-self:flex-start;margin:-2px 0 4px 2px}
+.msg-t.me{align-self:flex-end}
+.typing{align-self:flex-start;background:#fff;border-radius:2px 14px 14px 14px;padding:12px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9aa3b2;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.opts button{background:#fff;border:1px solid var(--brand);color:var(--brand);padding:8px 13px;border-radius:18px;font:500 13px Roboto,sans-serif;cursor:pointer}
 .opts button:hover{background:var(--brand);color:#fff}
-.chat-f{padding:12px 18px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
+.handoff{align-self:stretch;display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.handoff a{display:flex;align-items:center;justify-content:center;gap:8px;background:#1fa64a;color:#fff;font-weight:700;font-size:14px;padding:12px;border-radius:4px}
+.handoff a svg{width:18px;height:18px;fill:#fff}
+.chat-in{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);flex:none;background:#fff}
+.chat-in textarea{height:44px;min-height:44px;max-height:110px;padding:11px 12px;font-size:15px;border-radius:22px;resize:none;border:1px solid var(--line)}
+.chat-in button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--accent);color:#fff;cursor:pointer;display:grid;place-items:center}
+.chat-in button:disabled{background:#c9c9c9}
+.chat-f{padding:0 12px 10px;font-size:11px;color:var(--mute);text-align:center;background:#fff;flex:none}
 </style>
 </head>
 <body>
@@ -306,11 +343,11 @@ footer a:hover{color:#fff}
 </div>
 
 <section class="quick"><div class="wrap">
-  <div class="qgrid">
-    <a class="qitem" href="#rastrear" data-tab="quote"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg><h3>Enviar un paquete</h3><p>Cotiza y agenda tu envío en pocos minutos.</p><span>Cotizar ahora →</span></a>
-    <a class="qitem" href="#" data-agent="Hola, quiero programar una recolección."><svg class="ico" viewBox="0 0 24 24"><path d="M1 6h13v10H1zM14 10h4l3 3v3h-7z"/><circle cx="5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><h3>Programar recolección</h3><p>Pasamos por tu paquete a tu casa u oficina.</p><span>Agendar →</span></a>
-    <a class="qitem" href="#" data-agent="Hola, quiero información sobre el casillero para compras en el exterior."><svg class="ico" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M8 13h8"/></svg><h3>Casillero internacional</h3><p>Compra en tiendas del exterior y recibe aquí.</p><span>Solicitar casillero →</span></a>
-    <a class="qitem" href="#contacto"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg><h3>Soluciones para empresas</h3><p>Tarifas por volumen y ejecutivo de cuenta.</p><span>Hablar con ventas →</span></a>
+  <div class="qbar">
+    <a class="qitem" href="#rastrear" data-tab="quote"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg><div><h3>Enviar un paquete</h3><p>Cotiza en minutos</p></div><span class="arr">→</span></a>
+    <a class="qitem" href="#" data-agent="Quiero programar una recolección."><svg class="ico" viewBox="0 0 24 24"><path d="M1 6h13v10H1zM14 10h4l3 3v3h-7z"/><circle cx="5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><div><h3>Programar recolección</h3><p>En tu casa u oficina</p></div><span class="arr">→</span></a>
+    <a class="qitem" href="#" data-agent="Quiero información sobre el casillero para compras en el exterior."><svg class="ico" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M8 13h8"/></svg><div><h3>Casillero internacional</h3><p>Compra afuera, recibe aquí</p></div><span class="arr">→</span></a>
+    <a class="qitem" href="#contacto"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg><div><h3>Para empresas</h3><p>Tarifas por volumen</p></div><span class="arr">→</span></a>
   </div>
 </div></section>
 
@@ -318,10 +355,12 @@ footer a:hover{color:#fff}
   <div class="eyebrow">Servicios</div>
   <h2 class="h2">Una solución para cada tipo de envío</h2>
   <p class="lead">Desde un sobre con documentos hasta carga consolidada. Elegimos contigo la ruta y el tiempo que mejor se ajustan a tu presupuesto.</p>
-  <div class="svc-grid">
-    <div class="svc"><h3>Courier aéreo</h3><p>Paquetes y documentos con tiempos de entrega cortos y seguimiento de principio a fin.</p><a class="link" href="#rastrear" data-tab="quote">Cotizar</a></div>
-    <div class="svc"><h3>Carga marítima</h3><p>La opción más económica para volumen, cajas grandes, mercancía y mudanzas.</p><a class="link" href="#" data-agent="Hola, quiero cotizar carga marítima.">Solicitar cotización</a></div>
-    <div class="svc"><h3>Gestión aduanera</h3><p>Te asesoramos con documentos, declaraciones e impuestos para que tu envío no se detenga.</p><a class="link" href="#" data-agent="Hola, necesito asesoría con aduana para mi envío.">Hablar con un asesor</a></div>
+  <div class="svc-list">
+    <a class="svc-row" href="#rastrear" data-tab="quote"><span class="n">01</span><h3>Courier aéreo</h3><p>Paquetes y documentos con tiempos de entrega cortos y seguimiento de principio a fin.</p><span class="go">Cotizar <i>→</i></span></a>
+    <a class="svc-row" href="#" data-agent="Quiero cotizar carga marítima."><span class="n">02</span><h3>Carga marítima</h3><p>La opción más económica para volumen, cajas grandes, mercancía y mudanzas.</p><span class="go">Solicitar <i>→</i></span></a>
+    <a class="svc-row" href="#" data-agent="Quiero información sobre el casillero internacional."><span class="n">03</span><h3>Casillero internacional</h3><p>Compra en tiendas del exterior, recibe en nuestra bodega y te lo llevamos a casa.</p><span class="go">Solicitar <i>→</i></span></a>
+    <a class="svc-row" href="#" data-agent="Necesito asesoría con aduana para mi envío."><span class="n">04</span><h3>Gestión aduanera</h3><p>Documentos, declaraciones e impuestos resueltos para que tu envío no se detenga.</p><span class="go">Asesoría <i>→</i></span></a>
+    <a class="svc-row" href="#" data-agent="Quiero información sobre envíos para mi empresa."><span class="n">05</span><h3>Envíos para empresas</h3><p>Tarifas por volumen, recolección programada y un ejecutivo de cuenta dedicado.</p><span class="go">Hablar con ventas <i>→</i></span></a>
   </div>
 </div></section>
 
@@ -356,17 +395,24 @@ footer a:hover{color:#fff}
 </div></section>
 
 <section id="resenas"><div class="wrap">
-  <div class="rev-head">
-    <div>
-      <div class="eyebrow">Opiniones de clientes</div>
-      <h2 class="h2">Lo que dicen quienes envían con nosotros</h2>
+  <div class="eyebrow">Opiniones de clientes</div>
+  <h2 class="h2" style="margin-bottom:48px">Lo que dicen quienes envían con nosotros</h2>
+  <div class="rv-wrap">
+    <div class="rv-sum">
+      <b id="avg"></b>
+      <div class="stars" id="avgStars" style="margin-top:14px"></div>
+      <div class="qmeta" id="avgN"></div>
+      <p style="margin-top:24px;font-size:15px">Cada envío lo acompaña una persona de nuestro equipo. Así nos califican nuestros clientes.</p>
     </div>
-    <div style="display:flex;gap:28px;align-items:center">
-      <div class="score"><b id="avg"></b><div><div class="stars" id="avgStars"></div><div class="qmeta" id="avgN"></div></div></div>
-      <div class="rev-nav"><button id="rvPrev" aria-label="Anterior">←</button><button id="rvNext" aria-label="Siguiente">→</button></div>
+    <div class="rv-stage">
+      <div class="rev-track" id="rvTrack" tabindex="0"></div>
+      <div class="rv-ctrl">
+        <span class="rv-count" id="rvCount"></span>
+        <div class="rv-bar"><i id="rvBar"></i></div>
+        <div class="rev-nav"><button id="rvPrev" aria-label="Anterior">←</button><button id="rvNext" aria-label="Siguiente">→</button></div>
+      </div>
     </div>
   </div>
-  <div class="rev-track" id="rvTrack" tabindex="0"></div>
 </div></section>
 
 <section class="cov"><div class="wrap">
@@ -422,18 +468,14 @@ footer a:hover{color:#fff}
 </footer>
 
 <button class="chat-btn" id="chatBtn"><span class="dot"><svg class="ico" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg></span>Habla con un agente</button>
-<div class="chat" id="chat">
-  <div class="chat-h"><div class="av">OG</div><div><b>Equipo O Globo Cargo</b><small>Responde en minutos</small></div><button id="chatX" aria-label="Cerrar">×</button></div>
-  <div class="chat-b">
-    <div class="bubble">Hola, soy parte del equipo de O Globo Cargo. ¿En qué te puedo ayudar?</div>
-    <div class="opts">
-      <button data-agent="Hola, quiero cotizar un envío.">Quiero cotizar un envío</button>
-      <button data-agent="Hola, quiero saber dónde está mi paquete. Mi guía es: ">¿Dónde está mi paquete?</button>
-      <button data-agent="Hola, quiero programar una recolección.">Programar una recolección</button>
-      <button data-agent="Hola, tengo otra consulta.">Otra consulta</button>
-    </div>
-  </div>
-  <div class="chat-f">Te conectamos con un agente por WhatsApp.</div>
+<div class="chat" id="chat" role="dialog" aria-label="Chat con O Globo Cargo">
+  <div class="chat-h"><div class="av">OG</div><div><b>O Globo Cargo</b><small>En línea · Respondemos en minutos</small></div><button id="chatX" aria-label="Cerrar">×</button></div>
+  <div class="chat-b" id="chatLog" aria-live="polite"></div>
+  <form class="chat-in" id="chatForm">
+    <textarea id="chatTxt" rows="1" placeholder="Escribe tu mensaje…" aria-label="Mensaje"></textarea>
+    <button type="submit" id="chatSend" aria-label="Enviar" disabled><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7-7-1z"/></svg></button>
+  </form>
+  <div class="chat-f">Un asesor de nuestro equipo continúa la conversación contigo.</div>
 </div>
 
 <script>
@@ -452,6 +494,13 @@ const CFG = {
   // Si tienen sistema de rastreo, pongan aquí su URL con {guia}. Ej: "https://sistema.com/track?g={guia}"
   // Si queda vacío, el número de guía se envía por WhatsApp a un agente.
   rastreoUrl: "",
+  // CHAT EN VIVO (recomendado): creen una cuenta gratis en tawk.to, y en
+  // Administración > Chat Widget copien los dos códigos de su enlace https://embed.tawk.to/XXXX/YYYY
+  // Con esto, sus agentes responden en vivo desde la app de Tawk en el celular, sin que el cliente salga de la página.
+  tawk: { propertyId: "", widgetId: "" },
+  // Opcional: recibir cada conversación del chat por correo. Creen un formulario gratis en formspree.io
+  // y peguen aquí su URL (ej: "https://formspree.io/f/abcd1234").
+  leadsEndpoint: "",
   paises: ["Estados Unidos","Colombia","México","España","Panamá","Venezuela","Ecuador","Perú","Chile","Argentina","Brasil","República Dominicana"],
   tarifas: { eco: {kg: 6.5, dias: "7 a 12 días hábiles"}, exp: {kg: 11, dias: "2 a 5 días hábiles"} },
   minimo: 15,                          // USD
@@ -469,10 +518,10 @@ const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s)
 const wa = t => `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t)}`;
 const openWA = t => { const a=document.createElement("a"); a.href=wa(t); a.target="_blank"; a.rel="noopener"; document.body.appendChild(a); a.click(); a.remove(); };
 
-// enlaces a agente
+// enlaces a agente: abren el chat de la página
 document.addEventListener("click", e => {
   const ag = e.target.closest("[data-agent]");
-  if (ag) { e.preventDefault(); openWA(ag.dataset.agent); return; }
+  if (ag) { e.preventDefault(); openChat(ag.dataset.agent); return; }
   const tb = e.target.closest("[data-tab]");
   if (tb) setPane(tb.dataset.tab);
 });
@@ -520,13 +569,17 @@ $("#fQuote").onsubmit = e => {
 // reseñas
 const star = n => Array.from({length:5},(_,i)=>`<svg style="opacity:${i<n?1:.25}"><use href="#i-star"/></svg>`).join("");
 const R = CFG.resenas;
-$("#rvTrack").innerHTML = R.map(r => `<article class="rv">${r.ejemplo?'<span class="tag-ej">Reseña de ejemplo</span>':""}<div class="stars">${star(r.estrellas)}</div><q>${r.texto}</q><div class="who"><div class="av">${r.nombre.split(" ").map(w=>w[0]).join("").slice(0,2)}</div><div><b>${r.nombre}</b><span>${r.ciudad}</span></div></div></article>`).join("");
+$("#rvTrack").innerHTML = R.map(r => `<article class="rv">${r.ejemplo?'<span class="tag-ej">Reseña de ejemplo</span>':""}<q>${r.texto}</q><div class="who"><div class="av">${r.nombre.split(" ").map(w=>w[0]).join("").slice(0,2)}</div><div><b>${r.nombre}</b><span>${r.ciudad}</span></div><div class="stars">${star(r.estrellas)}</div></div></article>`).join("");
 const avg = R.reduce((a,r)=>a+r.estrellas,0)/R.length;
-$("#avg").textContent = avg.toFixed(1); $("#avgStars").innerHTML = star(Math.round(avg)); $("#avgN").textContent = `${R.length} reseñas`;
-const tr = $("#rvTrack"), step = () => tr.querySelector(".rv").offsetWidth + 24;
-$("#rvNext").onclick = () => tr.scrollBy({left: step(), behavior:"smooth"});
-$("#rvPrev").onclick = () => tr.scrollBy({left:-step(), behavior:"smooth"});
-tr.onkeydown = e => { if(e.key==="ArrowRight") $("#rvNext").click(); if(e.key==="ArrowLeft") $("#rvPrev").click(); };
+$("#avg").textContent = avg.toFixed(1); $("#avgStars").innerHTML = star(Math.round(avg)); $("#avgN").textContent = `Promedio de ${R.length} reseñas`;
+const tr = $("#rvTrack");
+const rvIdx = () => Math.round(tr.scrollLeft / tr.clientWidth);
+const rvGo = i => { i = (i + R.length) % R.length; tr.children[i].scrollIntoView({behavior:"smooth", block:"nearest", inline:"start"}); };
+const rvUpd = () => { const i = rvIdx(); $("#rvCount").textContent = `${String(i+1).padStart(2,"0")} / ${String(R.length).padStart(2,"0")}`; $("#rvBar").style.width = ((i+1)/R.length*100)+"%"; };
+tr.addEventListener("scroll", () => requestAnimationFrame(rvUpd)); rvUpd();
+$("#rvNext").onclick = () => rvGo(rvIdx()+1);
+$("#rvPrev").onclick = () => rvGo(rvIdx()-1);
+tr.onkeydown = e => { if(e.key==="ArrowRight") rvGo(rvIdx()+1); if(e.key==="ArrowLeft") rvGo(rvIdx()-1); };
 
 // cobertura y contacto
 $("#countries").innerHTML = CFG.paises.map(p=>`<div>${p}</div>`).join("");
@@ -543,8 +596,78 @@ $("#fContact").onsubmit = e => {
   $("#cOk").style.display = "block";
 };
 
-// widget de chat
-$("#chatBtn").onclick = () => $("#chat").classList.toggle("open");
+// ================= CHAT =================
+const TAWK = CFG.tawk.propertyId && CFG.tawk.widgetId;
+if (TAWK) {
+  // Chat en vivo real con Tawk.to: se usa su ventana y se ocultan la nuestra
+  window.Tawk_API = window.Tawk_API || {}; window.Tawk_LoadStart = new Date();
+  const s = document.createElement("script"); s.async = true; s.charset = "UTF-8";
+  s.src = `https://embed.tawk.to/${CFG.tawk.propertyId}/${CFG.tawk.widgetId}`; s.setAttribute("crossorigin","*");
+  document.head.appendChild(s);
+  $("#chatBtn").style.display = "none";
+}
+const log = $("#chatLog"), txt = $("#chatTxt");
+const lead = {motivo:"", guia:"", nombre:"", tel:"", historial:[]};
+let stage = "start", started = false;
+const hora = () => new Date().toLocaleTimeString("es",{hour:"2-digit",minute:"2-digit"});
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const scroll = () => log.scrollTop = log.scrollHeight;
+function addMsg(text, who){
+  log.insertAdjacentHTML("beforeend", `<div class="msg ${who}">${esc(text)}</div><div class="msg-t ${who}">${hora()}</div>`);
+  lead.historial.push((who==="me"?"Cliente: ":"O Globo Cargo: ") + text); scroll();
+}
+function bot(text, extra){
+  return new Promise(res => {
+    log.insertAdjacentHTML("beforeend", '<div class="typing" id="typ"><i></i><i></i><i></i></div>'); scroll();
+    setTimeout(() => { $("#typ").remove(); addMsg(text, "bot"); if (extra) { log.insertAdjacentHTML("beforeend", extra); scroll(); } res(); }, 650 + Math.min(text.length*8, 900));
+  });
+}
+const OPTS = ["Cotizar un envío","¿Dónde está mi paquete?","Programar recolección","Envíos para empresa","Otra consulta"];
+const optsHTML = list => `<div class="opts">${list.map(o=>`<button type="button" data-opt="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+function startChat(){
+  if (started) return; started = true;
+  bot("¡Hola! Bienvenido a O Globo Cargo. ¿En qué te podemos ayudar hoy?", optsHTML(OPTS));
+}
+function openChat(prefill){
+  if (TAWK && window.Tawk_API && Tawk_API.maximize) { Tawk_API.maximize(); return; }
+  $("#chat").classList.add("open"); startChat();
+  if (prefill) setTimeout(() => handle(prefill), started && log.children.length > 2 ? 0 : 1600);
+  else setTimeout(() => txt.focus(), 100);
+}
+async function handle(text){
+  text = text.trim(); if (!text) return;
+  log.querySelectorAll(".opts").forEach(o => o.remove());
+  addMsg(text, "me");
+  if (stage === "start") {
+    lead.motivo = text;
+    if (/paquete|rastre|guía|guia|dónde está|donde esta/i.test(text)) { stage = "guia"; await bot("Con gusto lo revisamos. ¿Cuál es tu número de guía?"); }
+    else if (/cotiz/i.test(text)) { stage = "nombre"; await bot("Perfecto. Un asesor te da el precio exacto. Si quieres, cuéntanos origen, destino y peso aproximado.\n\nMientras tanto, ¿cuál es tu nombre?"); }
+    else { stage = "nombre"; await bot("Claro, te ayudamos con eso. ¿Cuál es tu nombre?"); }
+  } else if (stage === "guia") {
+    lead.guia = text; stage = "nombre"; await bot("Gracias. ¿Cuál es tu nombre?");
+  } else if (stage === "nombre") {
+    lead.nombre = text.split(/[,.\n]/)[0].slice(0,40); stage = "tel";
+    await bot(`Mucho gusto, ${lead.nombre}. ¿A qué número de WhatsApp o teléfono te podemos contactar?`);
+  } else if (stage === "tel") {
+    lead.tel = text; stage = "done"; sendLead();
+    const resumen = `Hola, soy ${lead.nombre}. ${lead.motivo}${lead.guia ? "\nGuía: "+lead.guia : ""}\nTeléfono: ${lead.tel}`;
+    await bot(`Listo, ${lead.nombre}. Ya tenemos tu solicitud. Un asesor de nuestro equipo te atiende ahora mismo: continúa la conversación con él por WhatsApp, ya lleva todos tus datos.`,
+      `<div class="handoff"><a href="${wa(resumen)}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Continuar con un asesor</a></div>`);
+  } else {
+    await bot("Recibido. Lo agregamos a tu solicitud y el asesor lo verá. Si prefieres, continúa directamente por WhatsApp con el botón de arriba.");
+    sendLead();
+  }
+}
+function sendLead(){
+  if (!CFG.leadsEndpoint) return;
+  fetch(CFG.leadsEndpoint, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body: JSON.stringify({nombre:lead.nombre, telefono:lead.tel, motivo:lead.motivo, guia:lead.guia, conversacion:lead.historial.join("\n"), pagina:location.href})}).catch(()=>{});
+}
+log.addEventListener("click", e => { const b = e.target.closest("[data-opt]"); if (b) handle(b.dataset.opt); });
+txt.addEventListener("input", () => { $("#chatSend").disabled = !txt.value.trim(); txt.style.height = "44px"; txt.style.height = Math.min(txt.scrollHeight, 110) + "px"; });
+txt.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#chatForm").requestSubmit(); } });
+$("#chatForm").onsubmit = e => { e.preventDefault(); const v = txt.value; txt.value = ""; txt.style.height = "44px"; $("#chatSend").disabled = true; handle(v); };
+$("#chatBtn").onclick = () => { if ($("#chat").classList.toggle("open")) { startChat(); txt.focus(); } };
 $("#chatX").onclick = () => $("#chat").classList.remove("open");
 $("#yr").textContent = new Date().getFullYear();
 </script>
