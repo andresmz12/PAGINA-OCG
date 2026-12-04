@@ -3,260 +3,270 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>O Globo Cargo | Envíos internacionales puerta a puerta</title>
-<meta name="description" content="Cotiza, envía y rastrea tus paquetes internacionales con O Globo Cargo. Te atiende una persona, no un robot.">
+<title>O'Globo Cargo | Envíos internacionales puerta a puerta</title>
+<meta name="description" content="Cotiza, envía y rastrea tus paquetes internacionales con O'Globo Cargo. Atención personal de principio a fin.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE  negocio de barrio que trabaja en serio: directo, cálido, sin adornos
-   IDEA   la caja de cartón con su guía de envío: cinta, etiqueta, sello, código de barras
-   PICTURE una caja dibujada grande en el inicio, con su etiqueta de ruta
-   COLOUR verde profundo de fondo, cartón kraft, bermellón de cinta como acento, tinta negra
-   TYPE   Archivo condensada 800 para títulos (letra de bodega), Archivo normal para texto
-   LAYOUT laptop: título y herramienta a la izquierda, caja a la derecha; celular: título, caja, herramienta */
+/* VOICE  corporativo sobrio: serio, claro, de confianza
+   IDEA   la marca O'Globo Cargo: azul rey del nombre y rojo del globo
+   PICTURE la herramienta de rastreo y cotización, protagonista en el inicio (y una foto real cuando la tengan)
+   COLOUR blanco, azul rey de marca dominante, rojo de marca solo para acciones
+   TYPE   Libre Franklin en todo, pesos 400 a 700
+   LAYOUT laptop: titular a la izquierda, herramienta a la derecha sobre azul; celular: titular y herramienta apilados */
 
-/* ===== COLORES DE MARCA: cambia solo estas líneas ===== */
+/* ===== COLORES DE MARCA (tomados del logo) ===== */
 :root{
-  --green:#0b4636;     /* fondo principal */
-  --green-2:#083528;   /* verde oscuro */
-  --tape:#ff5a1f;      /* acento: botones, cinta */
-  --kraft:#d6a466;     /* cartón */
+  --blue:#0b1f73;
+  --blue-2:#071552;
+  --red:#c0261b;
+  --red-2:#9f1f16;
 }
-/* ======================================================= */
-:root{color-scheme:light;--ink:#141414;--text:#2f2f2f;--mute:#666;--line:#d9d4cc;--paper:#fff;--kraft-soft:#f1dfc4}
+/* ================================================ */
+:root{color-scheme:light;--ink:#14171f;--text:#3b404b;--mute:#6a707c;--line:#e1e4ea;--soft:#f4f5f8;--tint:#eef1fa}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--text);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{background:#fff;color:var(--text);font:17px/1.6 "Libre Franklin","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
 svg{display:block}
-h1,h2,h3{color:var(--ink);font-stretch:75%;font-weight:800;line-height:1.05;letter-spacing:-.02em}
-h2{font-size:clamp(34px,4.4vw,52px)}
-h3{font-size:24px;font-stretch:87.5%}
-.band{padding-block:clamp(56px,7vw,104px);padding-inline:max(5vw,16px)}
-.in{max-width:1240px;margin-inline:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--tape);color:var(--ink);font:800 17px Archivo,sans-serif;font-stretch:87.5%;padding:14px 26px;border:2px solid var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s;box-shadow:4px 4px 0 var(--ink)}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.btn.w{background:#fff}
-.btn svg{width:18px;height:18px}
-.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.sample{font-size:13px;color:var(--mute)}
+h1,h2,h3{color:var(--ink);font-weight:600;line-height:1.15;letter-spacing:-.015em}
+h2{font-size:clamp(30px,3.4vw,42px)}
+h3{font-size:20px}
+.band{padding-block:clamp(56px,7vw,96px);padding-inline:max(5vw,16px)}
+.in{max-width:1200px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;font:600 16px "Libre Franklin",sans-serif;padding:14px 26px;border:1.5px solid var(--red);border-radius:4px;cursor:pointer;transition:background .15s,border-color .15s,color .15s;white-space:nowrap}
+.btn:hover{background:var(--red-2);border-color:var(--red-2)}
+.btn.out{background:transparent;color:var(--blue);border-color:var(--blue)}
+.btn.out:hover{background:var(--blue);color:#fff}
+.btn.lt{background:#fff;color:var(--blue);border-color:#fff}
+.btn.lt:hover{background:var(--tint)}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.link{color:var(--blue);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.link:hover{text-decoration:underline;text-underline-offset:4px}
+.sample{font-size:14px;color:var(--mute)}
+.lede{font-size:19px;color:var(--text);max-width:52ch;margin-top:14px}
 
 /* barra superior */
-.top{background:var(--ink);color:#d8d8d8;font-size:14px;padding-inline:max(5vw,16px)}
-.top .in{display:flex;justify-content:space-between;align-items:center;height:38px;gap:16px}
-.top a:hover{color:#fff}
+.top{background:var(--soft);border-bottom:1px solid var(--line);font-size:14px;color:var(--mute);padding-inline:max(5vw,16px)}
+.top .in{display:flex;align-items:center;gap:24px;height:40px}
+.top .sp{flex:1}
+.top a:hover{color:var(--blue)}
 .soc{display:flex;gap:14px;align-items:center}
-.soc svg{width:17px;height:17px;fill:currentColor}
-@media(max-width:600px){.top .hide-s{display:none}}
+.soc svg{width:16px;height:16px;fill:currentColor}
+@media(max-width:700px){.top .hide-s{display:none}}
 
 /* encabezado */
-header{background:var(--green);color:#fff;position:sticky;top:0;z-index:40;padding-inline:max(5vw,16px);border-bottom:1px solid rgba(255,255,255,.12)}
-header .in{display:flex;align-items:center;height:76px;gap:36px}
-.logo{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:800;font-stretch:75%;letter-spacing:-.01em;white-space:nowrap}
-.logo svg{width:40px;height:40px}
-nav.main{display:flex;gap:30px;flex:1;font-weight:500}
-nav.main a{padding:6px 0;border-bottom:2px solid transparent}
-nav.main a:hover{border-color:var(--tape)}
-header .btn{padding:10px 18px;font-size:16px;box-shadow:3px 3px 0 var(--ink)}
-.burger{display:none;background:none;border:0;color:#fff;cursor:pointer;margin-left:auto}
-@media(max-width:900px){nav.main{display:none}.burger{display:block}header .btn{display:none}
-  nav.main.open{display:flex;flex-direction:column;gap:0;position:absolute;top:76px;left:0;right:0;background:var(--green-2);padding:8px max(5vw,16px) 16px}
-  nav.main.open a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}}
+header{background:#fff;position:sticky;top:0;z-index:40;border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+header .in{display:flex;align-items:center;gap:40px;height:80px}
+.logo img{height:52px;width:auto}
+nav.main{display:flex;gap:30px;flex:1;font-weight:500;color:var(--ink);font-size:16px}
+nav.main a{padding:28px 0;border-bottom:2px solid transparent}
+nav.main a:hover{color:var(--blue);border-color:var(--blue)}
+.hdr{display:flex;gap:10px}
+.hdr .btn{padding:11px 18px;font-size:15px}
+.burger{display:none;background:none;border:0;cursor:pointer;color:var(--ink);margin-left:auto}
+@media(max-width:960px){nav.main{display:none}.hdr .out{display:none}.burger{display:block}.hdr{margin-left:auto}
+  nav.main.open{display:flex;flex-direction:column;gap:0;position:absolute;top:80px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:0 max(5vw,16px) 12px}
+  nav.main.open a{padding:14px 0;border-bottom:1px solid var(--line)}}
+@media(max-width:560px){.hdr{display:none}.logo img{height:42px}}
 
 /* inicio */
-.hero{background:var(--green);color:#fff;padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(48px,6vw,88px)}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{color:#fff;font-size:clamp(46px,6.4vw,84px);max-width:11ch}
-.hero .sub{font-size:20px;color:#d7e6df;margin:18px 0 32px;max-width:34ch}
-.boxart{width:100%;aspect-ratio:600/560}
-@media(max-width:900px){.hero .in{grid-template-columns:1fr}.hero .pic{order:1;max-width:440px;margin:-8px auto 0}.hero .tool{order:2}}
+.hero{background:linear-gradient(90deg,rgba(7,21,82,.94),rgba(11,31,115,.86)),url(img/hero.jpg) center/cover,var(--blue);color:#fff;border-bottom:4px solid var(--red)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(32px,5vw,72px);align-items:center}
+@media(max-width:960px){.hero .in{grid-template-columns:1fr}}
+.hero h1{color:#fff;font-size:clamp(38px,4.8vw,58px);font-weight:600;max-width:15ch}
+.hero .sub{font-size:19px;color:#d3daf0;margin-top:18px;max-width:44ch}
+.assure{list-style:none;margin-top:30px;display:grid;gap:12px}
+.assure li{display:flex;gap:12px;align-items:center;color:#e9edf8}
+.assure .ico{color:#fff;flex:none;width:20px;height:20px;stroke-width:2}
 
-/* herramienta tipo guía */
-.tool{background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--green-2)}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:2px solid var(--ink)}
-.tabs button{background:#fff;border:0;border-right:2px solid var(--ink);padding:15px 8px;font:700 16px Archivo,sans-serif;color:var(--mute);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-.tabs button:last-child{border-right:0}
-.tabs button.on{background:var(--ink);color:#fff}
-.tabs button:not(.on):hover{color:var(--ink);background:var(--kraft-soft)}
-.pane{display:none;padding:24px}
+/* herramienta */
+.tool{background:#fff;color:var(--ink);border-radius:6px;box-shadow:0 12px 32px rgba(4,12,48,.28);overflow:hidden}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.tabs button{background:#fff;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:18px 8px 15px;font:600 15px "Libre Franklin",sans-serif;color:var(--mute);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.tabs button .ico{width:20px;height:20px}
+.tabs button.on{color:var(--blue);border-color:var(--red)}
+.tabs button:not(.on):hover{color:var(--ink)}
+.pane{display:none;padding:26px 26px 24px}
 .pane.on{display:block}
+.pane h3{font-size:22px;margin-bottom:16px}
 .fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .fields.four{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:520px){.fields.four{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button{flex-direction:column;gap:4px;font-size:14px}}
-label{display:block;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px}
-input,select,textarea{width:100%;height:50px;padding:0 14px;border:1.5px solid var(--ink);border-radius:0;font:16px Archivo,sans-serif;color:var(--ink);background:#fff}
+@media(max-width:480px){.fields.four{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button{flex-direction:column;gap:4px;font-size:14px}}
+label{display:block;font-size:14px;font-weight:500;color:var(--ink);margin-bottom:6px}
+input,select,textarea{width:100%;height:50px;padding:0 14px;border:1px solid #b9bfcb;border-radius:4px;font:16px "Libre Franklin",sans-serif;color:var(--ink);background:#fff}
 textarea{height:120px;padding:12px 14px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:3px solid var(--tape);outline-offset:0}
-.go-row{display:flex;gap:12px;align-items:flex-end;margin-top:16px;flex-wrap:wrap}
-.go-row>div{flex:1 1 220px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:-1px;border-color:var(--blue)}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:14px}
+.row>div{flex:1 1 200px}
+.row .btn{height:50px}
 .note{font-size:14px;color:var(--mute);margin-top:14px}
-.note a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--tape);text-underline-offset:3px;text-decoration-thickness:2px}
-.qout{display:none;margin-top:20px;border-top:2px dashed var(--ink);padding-top:18px;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.note a{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.qout{display:none;margin-top:20px;background:var(--tint);border-radius:4px;padding:18px 20px;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .qout.on{display:flex}
-.qprice{font-size:46px;font-weight:800;font-stretch:75%;line-height:1;color:var(--ink);white-space:nowrap}
-.qmeta{font-size:14px;color:var(--mute);margin-top:6px}
-.online{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#137a43}
-.online:before{content:"";width:9px;height:9px;border-radius:50%;background:#1fa64a;box-shadow:0 0 0 4px #d6f2df}
+.qprice{font-size:34px;font-weight:700;color:var(--blue);line-height:1.1;white-space:nowrap}
+.qmeta{font-size:14px;color:var(--mute);margin-top:4px}
+.online{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#157a42;font-size:15px}
+.online:before{content:"";width:8px;height:8px;border-radius:50%;background:#1d9d50}
 
 /* accesos */
-.quick{padding:0 max(5vw,16px);border-bottom:1px solid var(--line)}
+.quick{padding-inline:max(5vw,16px);border-bottom:1px solid var(--line)}
 .quick .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.qa{display:flex;align-items:center;gap:14px;padding:26px 20px;border-left:1px solid var(--line);font-weight:700;color:var(--ink);font-size:18px;font-stretch:87.5%}
+.qa{display:flex;align-items:center;gap:14px;padding:26px 22px;border-left:1px solid var(--line);font-weight:600;color:var(--ink)}
 .qa:first-child{border-left:0;padding-left:0}
-.qa .ico{width:30px;height:30px;color:var(--green);flex:none}
-.qa:hover{color:var(--green)}
-.qa:hover .ico{color:var(--tape)}
+.qa .ico{width:28px;height:28px;color:var(--blue);flex:none}
+.qa:hover{color:var(--blue)}
 @media(max-width:900px){.quick .in{grid-template-columns:repeat(2,minmax(0,1fr))}.qa{border-left:0;padding-left:0;border-bottom:1px solid var(--line)}}
 
 /* servicios */
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:44px}
-.head p{font-size:19px;max-width:46ch}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 64px;align-items:end;margin-bottom:48px}
+.head .lede{margin:0}
 @media(max-width:800px){.head{grid-template-columns:1fr}}
-.svc{border-top:2px solid var(--ink)}
-.srow{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.3fr) auto;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
-.srow .pic-s{width:56px;height:56px;color:var(--green)}
-.srow .pic-s svg{width:56px;height:56px}
-.srow h3{font-size:30px;transition:color .15s}
-.srow .more{font-weight:700;display:flex;align-items:center;gap:10px;white-space:nowrap;color:var(--ink)}
-.srow .more i{width:42px;height:42px;border:2px solid var(--ink);display:grid;place-items:center;font-style:normal;transition:.15s}
-.srow:hover h3{color:var(--green)}
-.srow:hover .more i{background:var(--tape)}
-@media(max-width:800px){.srow{grid-template-columns:48px minmax(0,1fr);gap:6px 16px}.srow .pic-s,.srow .pic-s svg{width:44px;height:44px}.srow p,.srow .more{grid-column:2}.srow h3{font-size:26px}}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.svc{grid-template-columns:1fr}}
+.s{border-top:1px solid var(--line);padding:28px 0 36px;display:flex;flex-direction:column}
+.s .ico{width:34px;height:34px;color:var(--blue);stroke-width:1.4;margin-bottom:18px}
+.s h3{margin-bottom:8px}
+.s p{flex:1;margin-bottom:16px}
 
-/* ruta (cómo funciona) */
-.route-band{background:var(--kraft);color:var(--ink)}
-.route{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:48px}
-.route:before{content:"";position:absolute;left:28px;right:28px;top:27px;border-top:3px dashed var(--ink)}
-.stop{position:relative}
-.dot{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--kraft);display:grid;place-items:center;position:relative;z-index:1}
-.dot .ico{width:26px;height:26px}
-.stop:last-child .dot{background:var(--tape);color:var(--ink);border:2px solid var(--ink)}
-.stop h3{margin:20px 0 6px;font-size:26px}
-.stop p{max-width:26ch}
-.token{position:absolute;top:2px;left:0;width:44px;height:44px;z-index:2;animation:ride 9s ease-in-out infinite}
-@keyframes ride{0%,8%{left:6px}30%,38%{left:calc(33.3% + 6px)}60%,68%{left:calc(66.6% + 6px)}90%,100%{left:calc(100% - 50px)}}
-@media(prefers-reduced-motion:reduce){.token{animation:none;display:none}}
-@media(max-width:800px){.route{grid-template-columns:1fr;gap:28px}.route:before{left:27px;right:auto;top:28px;bottom:28px;border-top:0;border-left:3px dashed var(--ink)}.stop{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 18px}.stop h3{margin:6px 0 4px}.stop p{grid-column:2}.token{display:none}}
+/* proceso */
+.proc{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:48px;position:relative}
+.steps:before{content:"";position:absolute;left:24px;right:24px;top:24px;height:1px;background:#c7ccd8}
+.st{position:relative}
+.st .c{width:48px;height:48px;border-radius:50%;background:#fff;border:1px solid #c7ccd8;color:var(--blue);display:grid;place-items:center;position:relative}
+.st .c .ico{width:22px;height:22px}
+.st:last-child .c{background:var(--blue);border-color:var(--blue);color:#fff}
+.st h3{margin:20px 0 6px}
+@media(max-width:800px){.steps{grid-template-columns:1fr;gap:24px}.steps:before{left:24px;right:auto;top:24px;bottom:24px;width:1px;height:auto}.st{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 18px}.st h3{margin:10px 0 4px}.st p{grid-column:2}}
 
-/* rutas y tiempos */
-.board{border:2px solid var(--ink);overflow-x:auto}
-.board table{width:100%;border-collapse:collapse;font-size:17px}
-.board th{background:var(--ink);color:#fff;text-align:left;font-weight:700;padding:14px 18px;white-space:nowrap}
-.board td{padding:14px 18px;border-top:1px solid var(--line)}
-.board td:first-child{font-weight:700;color:var(--ink)}
+/* rutas */
+.board{border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.board table{width:100%;border-collapse:collapse}
+.board th{background:var(--soft);color:var(--ink);text-align:left;font-weight:600;font-size:15px;padding:14px 20px;white-space:nowrap;border-bottom:1px solid var(--line)}
+.board td{padding:15px 20px;border-top:1px solid var(--line)}
+.board tbody tr:first-child td{border-top:0}
+.board td:first-child{font-weight:600;color:var(--ink)}
 .board td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
-.board tr:hover td{background:var(--kraft-soft)}
-.board .ex{color:var(--green);font-weight:700}
+.board tr:hover td{background:#fafbfd}
+.board .ex{color:var(--blue);font-weight:600}
 @media(max-width:600px){.board table{font-size:14px}.board th,.board td{padding:10px 8px}}
 .board-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:14px}
 
-/* persona real */
-.human{background:var(--green);color:#e3eee9}
+/* atención */
+.human{background:var(--blue);color:#d3daf0}
 .human h2{color:#fff}
-.human .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.human .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
 @media(max-width:900px){.human .in{grid-template-columns:1fr}}
-.human p.big{font-size:20px;margin:20px 0 26px;max-width:40ch}
-.ticks{list-style:none;margin-bottom:34px}
-.ticks li{padding:10px 0 10px 34px;position:relative;border-bottom:1px solid rgba(255,255,255,.14)}
-.ticks li:before{content:"";position:absolute;left:2px;top:15px;width:16px;height:9px;border-left:3px solid var(--tape);border-bottom:3px solid var(--tape);transform:rotate(-45deg)}
-.phone{background:#fff;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--green-2);max-width:420px;justify-self:center;width:100%}
-.phone-h{background:var(--ink);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;font-weight:700}
-.phone-b{padding:18px 14px;background:#f1efeb;display:flex;flex-direction:column;gap:8px}
+.human .lede{color:#d3daf0}
+.checks{list-style:none;margin:28px 0 34px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
+@media(max-width:520px){.checks{grid-template-columns:1fr}}
+.checks li{display:flex;gap:10px;color:#fff}
+.checks .ico{flex:none;width:20px;height:20px;stroke-width:2;margin-top:3px}
+.ways{display:grid;gap:12px}
+.way{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:18px 20px;color:#fff;transition:background .15s}
+.way:hover{background:rgba(255,255,255,.13)}
+.way .ico{width:26px;height:26px;flex:none}
+.way b{display:block;font-weight:600}
+.way span{color:#c3cbe6;font-size:15px}
+.way i{margin-left:auto;font-style:normal;font-size:20px}
 
 /* reseñas */
 .rv-in{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
 @media(max-width:900px){.rv-in{grid-template-columns:1fr}}
-.score{border-top:2px solid var(--ink);padding-top:22px}
-.score b{display:block;font-size:96px;font-weight:800;font-stretch:75%;line-height:.9;color:var(--ink)}
-.stars{display:flex;gap:3px}.stars svg{width:22px;height:22px;fill:var(--tape)}
+.score b{display:block;font-size:72px;font-weight:600;line-height:1;color:var(--ink);letter-spacing:-.02em;margin-top:24px}
+.stars{display:flex;gap:3px}.stars svg{width:20px;height:20px;fill:#e0a419}
 .track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
-.rv{scroll-snap-align:start;min-width:0}
-.rv q{display:block;font-size:clamp(24px,2.8vw,34px);line-height:1.3;font-stretch:87.5%;font-weight:500;color:var(--ink);quotes:"«" "»";letter-spacing:-.01em}
-.who{display:flex;align-items:center;gap:14px;margin-top:26px}
-.av{width:48px;height:48px;border-radius:50%;background:var(--kraft);color:var(--ink);display:grid;place-items:center;font-weight:800;flex:none}
+.rv{scroll-snap-align:start;min-width:0;border-left:3px solid var(--blue);padding-left:clamp(20px,3vw,36px)}
+.rv q{display:block;font-size:clamp(21px,2.2vw,27px);line-height:1.45;color:var(--ink);quotes:"“" "”"}
+.who{display:flex;align-items:center;gap:14px;margin-top:24px;flex-wrap:wrap}
+.av{width:46px;height:46px;border-radius:50%;background:var(--tint);color:var(--blue);display:grid;place-items:center;font-weight:700;flex:none}
 .who b{display:block;color:var(--ink)}
 .who span{color:var(--mute);font-size:15px}
-.tag-ej{display:inline-block;font-size:13px;font-weight:700;background:var(--kraft-soft);color:#6b4410;padding:3px 10px;margin-bottom:16px}
-.rv-ctl{display:flex;align-items:center;gap:14px;margin-top:36px}
+.tag-ej{display:inline-block;font-size:13px;font-weight:600;background:#fff5dc;color:#7a5400;padding:3px 10px;border-radius:3px;margin-bottom:14px}
+.rv-ctl{display:flex;align-items:center;gap:10px;margin-top:32px}
 .pips{display:flex;gap:6px;flex:1}
-.pips i{width:28px;height:4px;background:var(--line);transition:background .2s}
-.pips i.on{background:var(--ink)}
-.arrow{width:50px;height:50px;border:2px solid var(--ink);background:#fff;cursor:pointer;font-size:20px;color:var(--ink)}
-.arrow:hover{background:var(--tape)}
+.pips i{width:24px;height:3px;background:var(--line)}
+.pips i.on{background:var(--blue)}
+.arrow{width:46px;height:46px;border:1px solid #c7ccd8;border-radius:50%;background:#fff;cursor:pointer;font-size:18px;color:var(--ink)}
+.arrow:hover{border-color:var(--blue);color:var(--blue)}
 
 /* preguntas */
+.faq-band{background:var(--soft)}
 .faq-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px)}
 @media(max-width:900px){.faq-in{grid-template-columns:1fr}}
-.faq details{border-bottom:1px solid var(--line)}
-.faq details:first-child{border-top:2px solid var(--ink)}
-.faq summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;font-size:20px;font-weight:700;font-stretch:87.5%;color:var(--ink);position:relative}
+.faq details{border-bottom:1px solid #d6dae2}
+.faq details:first-child{border-top:1px solid #d6dae2}
+.faq summary{list-style:none;cursor:pointer;padding:20px 44px 20px 0;font-size:18px;font-weight:600;color:var(--ink);position:relative}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";position:absolute;right:6px;top:14px;font-size:32px;font-weight:400;color:var(--ink)}
-.faq details[open] summary:after{content:"−"}
+.faq summary:after{content:"";position:absolute;right:8px;top:27px;width:9px;height:9px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary:after{transform:rotate(-135deg);top:31px}
 .faq details p{padding:0 0 22px;max-width:62ch}
 
 /* contacto */
-.contact{background:var(--kraft-soft)}
 .c-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px)}
 @media(max-width:900px){.c-in{grid-template-columns:1fr}}
 .cinfo{list-style:none;margin-top:28px}
-.cinfo li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid #d9c3a1}
-.cinfo .ico{color:var(--green);margin-top:2px}
-.cinfo b{display:block;color:var(--ink);font-size:15px}
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:#fff;border:2px solid var(--ink);padding:28px}
+.cinfo li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cinfo .ico{color:var(--blue);margin-top:3px}
+.cinfo b{display:block;color:var(--ink);font-size:15px;font-weight:600}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border:1px solid var(--line);border-radius:6px;padding:30px}
 .form .full{grid-column:1/-1}
 @media(max-width:600px){.form{grid-template-columns:1fr;padding:20px}}
-.form-ok{display:none;background:#e6f5ec;border-left:4px solid #1fa64a;padding:12px 14px;font-size:15px}
+.form-ok{display:none;background:#e9f6ee;border-left:3px solid #1d9d50;padding:12px 14px;font-size:15px}
 
 /* pie */
-footer{background:var(--green-2);color:#b9cec5;font-size:15px;padding-inline:max(5vw,16px)}
+footer{background:var(--blue-2);color:#aeb8d8;font-size:15px;padding-inline:max(5vw,16px)}
 .f-top{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:32px;padding:64px 0 48px}
 @media(max-width:900px){.f-top{grid-template-columns:repeat(2,minmax(0,1fr))}}
-footer h4{color:#fff;font-size:16px;margin-bottom:14px}
+footer h4{color:#fff;font-size:15px;font-weight:600;margin-bottom:14px}
 footer ul{list-style:none}footer li{margin-bottom:9px}
 footer a:hover{color:#fff}
+.f-logo{height:46px;width:auto}
 .fsoc{display:flex;gap:10px;margin-top:22px}
-.fsoc a{width:42px;height:42px;border:1.5px solid #4d7a6b;display:grid;place-items:center}
-.fsoc a:hover{background:var(--tape);color:var(--ink);border-color:var(--tape)}
-.fsoc svg{width:17px;height:17px;fill:currentColor}
-.f-bot{border-top:1px solid #1f5544;padding:20px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
+.fsoc a{width:40px;height:40px;border:1px solid #2f3f80;border-radius:50%;display:grid;place-items:center}
+.fsoc a:hover{background:#fff;color:var(--blue-2)}
+.fsoc svg{width:16px;height:16px;fill:currentColor}
+.f-bot{border-top:1px solid #1c2c6c;padding:20px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
 
 /* chat */
-.chat-btn{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--tape);color:var(--ink);border:2px solid var(--ink);padding:12px 18px 12px 12px;font:800 16px Archivo,sans-serif;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
-.chat-btn .d{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;position:relative}
-.chat-btn .d:after{content:"";position:absolute;right:-2px;bottom:-2px;width:11px;height:11px;border-radius:50%;background:#1fa64a;border:2px solid var(--tape)}
-.chat-btn .d .ico{width:16px;height:16px}
-.chat{position:fixed;right:20px;bottom:86px;z-index:60;width:384px;max-width:calc(100vw - 24px);height:570px;max-height:calc(100vh - 110px);background:#fff;border:2px solid var(--ink);box-shadow:8px 8px 0 rgba(0,0,0,.25);display:none;flex-direction:column}
+.chat-btn{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--blue);color:#fff;border:0;border-radius:30px;padding:12px 20px 12px 12px;font:600 15px "Libre Franklin",sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(4,12,48,.3)}
+.chat-btn:hover{background:var(--blue-2)}
+.chat-btn .d{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;position:relative}
+.chat-btn .d:after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#1d9d50;border:2px solid var(--blue)}
+.chat-btn .d .ico{width:17px;height:17px}
+.chat{position:fixed;right:20px;bottom:86px;z-index:60;width:380px;max-width:calc(100vw - 24px);height:570px;max-height:calc(100vh - 110px);background:#fff;border-radius:10px;box-shadow:0 16px 48px rgba(4,12,48,.3);overflow:hidden;display:none;flex-direction:column}
 .chat.open{display:flex}
 @media(max-width:520px){.chat{right:12px;bottom:80px}}
-.chat-h{background:var(--green);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;flex:none}
-.chat-h .av{width:42px;height:42px;background:var(--kraft);position:relative}
-.chat-h .av:after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#1fa64a;border:2px solid var(--green)}
-.chat-h b{display:block;font-size:17px}
-.chat-h small{color:#c8ddd4;font-size:13px}
+.chat-h{background:var(--blue);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;flex:none}
+.chat-h .av{background:#fff;position:relative;font-size:14px}
+.chat-h .av:after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#1d9d50;border:2px solid var(--blue)}
+.chat-h b{display:block;font-weight:600}
+.chat-h small{color:#c3cbe6;font-size:13px}
 .chat-h button{margin-left:auto;background:none;border:0;color:#fff;font-size:28px;cursor:pointer;line-height:1}
-.chat-b{flex:1;overflow-y:auto;padding:16px 14px;background:#f1efeb;display:flex;flex-direction:column;gap:8px}
+.chat-b{flex:1;overflow-y:auto;padding:16px 14px;background:var(--soft);display:flex;flex-direction:column;gap:8px}
 .msg{max-width:84%;padding:10px 13px;font-size:15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg.bot{align-self:flex-start;background:#fff;color:var(--ink);border-radius:2px 14px 14px 14px}
-.msg.me{align-self:flex-end;background:var(--green);color:#fff;border-radius:14px 2px 14px 14px}
+.msg.bot{align-self:flex-start;background:#fff;color:var(--ink);border-radius:2px 14px 14px 14px;border:1px solid var(--line)}
+.msg.me{align-self:flex-end;background:var(--blue);color:#fff;border-radius:14px 2px 14px 14px}
 .msg-t{font-size:12px;color:var(--mute);align-self:flex-start;margin:-3px 0 4px 2px}
 .msg-t.me{align-self:flex-end}
-.typing{align-self:flex-start;background:#fff;border-radius:2px 14px 14px 14px;padding:13px 14px;display:flex;gap:4px}
-.typing i{width:7px;height:7px;border-radius:50%;background:#9a9a9a;animation:tp 1s infinite}
+.typing{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:2px 14px 14px 14px;padding:13px 14px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9aa1ad;animation:tp 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes tp{0%,60%,100%{opacity:.3}30%{opacity:1}}
 .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.opts button{background:#fff;border:1.5px solid var(--ink);color:var(--ink);padding:8px 12px;font:600 14px Archivo,sans-serif;cursor:pointer}
-.opts button:hover{background:var(--tape)}
-.handoff a{display:flex;align-items:center;justify-content:center;gap:8px;background:#1fa64a;color:#fff;font-weight:800;padding:13px;border:2px solid var(--ink);margin-top:4px}
+.opts button{background:#fff;border:1px solid var(--blue);color:var(--blue);padding:8px 13px;border-radius:18px;font:500 14px "Libre Franklin",sans-serif;cursor:pointer}
+.opts button:hover{background:var(--blue);color:#fff}
+.handoff a{display:flex;align-items:center;justify-content:center;gap:8px;background:#1d9d50;color:#fff;font-weight:600;padding:13px;border-radius:4px;margin-top:4px}
 .handoff a svg{width:18px;height:18px;fill:#fff}
-.chat-in{display:flex;gap:8px;padding:12px;border-top:2px solid var(--ink);flex:none;background:#fff}
-.chat-in textarea{height:46px;min-height:46px;max-height:110px;padding:12px;font-size:16px;resize:none;border:1.5px solid var(--line)}
-.chat-in button{width:46px;height:46px;flex:none;border:2px solid var(--ink);background:var(--tape);color:var(--ink);cursor:pointer;display:grid;place-items:center}
-.chat-in button:disabled{background:#e5e5e5;border-color:#bbb;color:#999}
+.chat-in{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);flex:none;background:#fff}
+.chat-in textarea{height:46px;min-height:46px;max-height:110px;padding:12px 14px;font-size:16px;resize:none;border-radius:23px;border-color:var(--line)}
+.chat-in button{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:var(--red);color:#fff;cursor:pointer;display:grid;place-items:center}
+.chat-in button:disabled{background:#d5d8de}
 .chat-f{padding:0 12px 10px;font-size:13px;color:var(--mute);text-align:center;background:#fff;flex:none}
 </style>
 </head>
@@ -270,19 +280,28 @@ footer a:hover{color:#fff}
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5L12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 7.5v9L12 21l9-4.5v-9M12 12v9M7.5 5.2l9 4.6"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M1 6h13v10H1zM14 10h4l3 3v3h-7z"/><circle cx="5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M2 16l20-6-3-3-7 2-6-4-2 1 4 5-4 1-2-1-1 1z"/></symbol>
+  <symbol id="i-ship" viewBox="0 0 24 24"><path d="M3 14h18l-3 5H6z"/><path d="M6 14V9h5v5M11 14V6h6v8"/></symbol>
+  <symbol id="i-locker" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM4 9h16M4 15h16M11 6h2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6z"/><path d="M9 10h7M9 14h7M9 18h4"/></symbol>
+  <symbol id="i-build" viewBox="0 0 24 24"><path d="M3 21V9l6-4v16M9 21V3h12v18M1 21h22M13 7h2M17 7h2M13 11h2M17 11h2M13 15h2M17 15h2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v10H3z"/><path d="M9 21v-6h6v6"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><path d="M5 2h14v20H5zM8 6h8M8 11h2M12 11h2M8 15h2M12 15h2M8 19h2M12 19h4"/></symbol>
 </svg>
 
 <div class="top"><div class="in">
   <span class="hide-s" id="topHours"></span>
+  <span class="sp"></span>
   <a href="#rastrear" data-tab="track">Rastrear un envío</a>
+  <a class="hide-s" href="#contacto">Contacto</a>
   <div class="soc" data-social></div>
 </div></div>
 
 <header><div class="in">
-  <a class="logo" href="#" aria-label="O Globo Cargo, inicio">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="var(--kraft)" stroke="#fff" stroke-width="1.5"/><path d="M1.5 20h37M20 1.5c5.5 5 8 11.4 8 18.5s-2.5 13.5-8 18.5M20 1.5c-5.5 5-8 11.4-8 18.5s2.5 13.5 8 18.5" stroke="var(--green-2)" stroke-width="1.6" fill="none"/><path d="M5 29C14 25 26 15 35 10" stroke="var(--tape)" stroke-width="4" stroke-linecap="round"/></svg>
-    O Globo Cargo
-  </a>
+  <a class="logo" href="#" aria-label="O'Globo Cargo, inicio"><img src="img/logo.png" alt="O'Globo Cargo" width="168" height="52"></a>
   <nav class="main" id="nav">
     <a href="#rastrear" data-tab="track">Rastrear</a>
     <a href="#rastrear" data-tab="quote">Cotizar</a>
@@ -290,190 +309,143 @@ footer a:hover{color:#fff}
     <a href="#rutas">Rutas</a>
     <a href="#ayuda">Ayuda</a>
   </nav>
-  <a class="btn" href="#rastrear" data-tab="quote">Cotizar envío</a>
+  <div class="hdr">
+    <a class="btn out" href="#contacto">Hablar con ventas</a>
+    <a class="btn" href="#rastrear" data-tab="quote">Cotizar envío</a>
+  </div>
   <button class="burger" aria-label="Abrir menú" onclick="document.getElementById('nav').classList.toggle('open')"><svg class="ico" style="width:30px;height:30px" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div></header>
 
 <section class="hero band" id="rastrear"><div class="in">
   <div>
-    <h1>Tu caja llega. Nosotros nos encargamos.</h1>
-    <p class="sub">Recogemos, resolvemos la aduana y entregamos puerta a puerta. Y te atiende una persona, no un robot.</p>
-
-    <div class="tool">
-      <div class="tabs" role="tablist">
-        <button class="on" data-pane="track" role="tab"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><span>Rastrear</span></button>
-        <button data-pane="quote" role="tab"><svg class="ico"><use href="#i-box"/></svg><span>Cotizar</span></button>
-        <button data-pane="agent" role="tab"><svg class="ico"><use href="#i-chat"/></svg><span>Asesor</span></button>
-      </div>
-
-      <div class="pane on" id="p-track">
-        <form id="fTrack">
-          <label for="guia">Número de guía</label>
-          <div class="go-row" style="margin-top:0">
-            <div><input id="guia" placeholder="Ej. OGC-104582" required autocomplete="off"></div>
-            <button class="btn" type="submit">Rastrear</button>
-          </div>
-        </form>
-        <p class="note">¿Perdiste tu guía? <a href="#" data-agent="No tengo mi número de guía, ¿me ayudan a ubicar mi envío?">Te ayudamos a encontrarla</a></p>
-      </div>
-
-      <div class="pane" id="p-quote">
-        <form id="fQuote">
-          <div class="fields">
-            <div><label for="qFrom">Desde</label><select id="qFrom"></select></div>
-            <div><label for="qTo">Hacia</label><select id="qTo"></select></div>
-          </div>
-          <div class="fields four" style="margin-top:14px">
-            <div><label for="qKg">Peso kg</label><input id="qKg" type="number" min="0.5" step="0.1" value="4" required></div>
-            <div><label for="qL">Largo cm</label><input id="qL" type="number" min="1" value="40"></div>
-            <div><label for="qW">Ancho cm</label><input id="qW" type="number" min="1" value="30"></div>
-            <div><label for="qH">Alto cm</label><input id="qH" type="number" min="1" value="25"></div>
-          </div>
-          <div class="go-row">
-            <div><label for="qSvc">Servicio</label><select id="qSvc"><option value="eco">Económico</option><option value="exp">Express</option></select></div>
-            <button class="btn" type="submit">Calcular</button>
-          </div>
-        </form>
-        <div class="qout" id="qOut">
-          <div><div class="qprice" id="qPrice"></div><div class="qmeta" id="qMeta"></div></div>
-          <a class="btn w" id="qBook" href="#">Reservar con un asesor</a>
-        </div>
-        <p class="note">Precio de referencia. Se cobra el mayor entre peso real y volumétrico (largo × ancho × alto ÷ 5000).</p>
-      </div>
-
-      <div class="pane" id="p-agent">
-        <p><span class="online">Hay asesores en línea</span></p>
-        <p style="margin:10px 0 18px">Escríbenos aquí mismo y una persona del equipo te responde.</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap">
-          <a class="btn" href="#" data-agent="">Abrir chat</a>
-          <a class="btn w" href="#" data-call>Llamar</a>
-        </div>
-      </div>
-    </div>
+    <h1>Envíos internacionales puerta a puerta</h1>
+    <p class="sub">Recogemos tu paquete, gestionamos la aduana y lo entregamos en destino. Con un asesor que te acompaña en cada paso.</p>
+    <ul class="assure">
+      <li><svg class="ico"><use href="#i-check"/></svg>Recolección en tu casa u oficina</li>
+      <li><svg class="ico"><use href="#i-check"/></svg>Gestión aduanera incluida</li>
+      <li><svg class="ico"><use href="#i-check"/></svg>Rastreo de tu envío en cada etapa</li>
+    </ul>
   </div>
 
-  <div class="pic" aria-hidden="true">
-    <svg class="boxart" viewBox="0 0 600 560">
-      <defs>
-        <pattern id="fib" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 3.5h7" stroke="#000" stroke-opacity=".05" stroke-width="1.2"/></pattern>
-        <linearGradient id="tapeG" x1="0" x2="1"><stop offset="0" stop-color="var(--tape)"/><stop offset="1" stop-color="var(--tape)" stop-opacity=".82"/></linearGradient>
-      </defs>
-      <!-- sombra -->
-      <polygon points="80,420 300,530 560,400 340,300" fill="#000" opacity=".22"/>
-      <!-- caras -->
-      <polygon points="300,90 520,200 300,310 80,200" fill="var(--kraft)"/>
-      <polygon points="300,90 520,200 300,310 80,200" fill="#fff" opacity=".18"/>
-      <polygon points="80,200 300,310 300,520 80,410" fill="var(--kraft)"/>
-      <polygon points="300,310 520,200 520,410 300,520" fill="var(--kraft)"/>
-      <polygon points="300,310 520,200 520,410 300,520" fill="#000" opacity=".2"/>
-      <polygon points="80,200 300,310 300,520 80,410" fill="url(#fib)"/>
-      <polygon points="300,310 520,200 520,410 300,520" fill="url(#fib)"/>
-      <!-- solapas -->
-      <path d="M190 145 L410 255" stroke="#000" stroke-opacity=".18" stroke-width="2"/>
-      <path d="M80 200 L300 310 L520 200" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
-      <!-- cinta -->
-      <polygon points="172,154 208,136 428,246 392,264" fill="url(#tapeG)"/>
-      <polygon points="392,264 428,246 428,320 392,338" fill="var(--tape)"/>
-      <polygon points="392,264 428,246 428,320 392,338" fill="#000" opacity=".18"/>
-      <!-- etiqueta en cara izquierda -->
-      <g transform="matrix(1,.5,0,1,104,244)">
-        <rect width="172" height="150" fill="#fff" stroke="#141414" stroke-width="2"/>
-        <rect width="172" height="26" fill="#141414"/>
-        <text x="10" y="18" fill="#fff" font-family="Archivo" font-weight="800" font-size="13" style="font-stretch:75%">O GLOBO CARGO</text>
-        <text x="10" y="44" fill="#666" font-family="Archivo" font-size="9">DESDE</text>
-        <text x="96" y="44" fill="#666" font-family="Archivo" font-size="9">HACIA</text>
-        <text x="10" y="74" fill="#141414" font-family="Archivo" font-weight="800" font-size="30" style="font-stretch:75%">MIA</text>
-        <text x="96" y="74" fill="#141414" font-family="Archivo" font-weight="800" font-size="30" style="font-stretch:75%">BOG</text>
-        <path d="M64 64h22m-6-5l6 5-6 5" stroke="var(--tape)" stroke-width="3" fill="none"/>
-        <line x1="0" y1="84" x2="172" y2="84" stroke="#141414"/>
-        <g id="barcode" fill="#141414"></g>
-        <text x="10" y="142" fill="#141414" font-family="Archivo" font-size="9">OGC-104582</text>
-        <text x="162" y="142" fill="#141414" font-family="Archivo" font-weight="700" font-size="9" text-anchor="end">4,2 kg</text>
-      </g>
-      <!-- sello en cara derecha -->
-      <g transform="matrix(1,-.5,0,1,330,430)" opacity=".9">
-        <rect x="0" y="-30" width="150" height="40" fill="none" stroke="var(--tape)" stroke-width="3"/>
-        <text x="75" y="-2" fill="var(--tape)" font-family="Archivo" font-weight="800" font-size="24" text-anchor="middle" style="font-stretch:75%">FRÁGIL</text>
-      </g>
-      <!-- flechas de manejo -->
-      <g transform="matrix(1,-.5,0,1,470,340)" stroke="#141414" stroke-width="3" fill="none" opacity=".7">
-        <path d="M0 30V8m-7 7l7-7 7 7"/><path d="M18 30V8m-7 7l7-7 7 7"/>
-      </g>
-      <!-- ruta -->
-      <path d="M40 70 C150 0 420 -10 570 120" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" opacity=".6"/>
-      <circle cx="40" cy="70" r="6" fill="#fff"/>
-      <circle cx="570" cy="120" r="6" fill="var(--tape)" stroke="#fff" stroke-width="2"/>
-    </svg>
+  <div class="tool">
+    <div class="tabs" role="tablist">
+      <button class="on" data-pane="track" role="tab"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>Rastrear</button>
+      <button data-pane="quote" role="tab"><svg class="ico"><use href="#i-box"/></svg>Cotizar</button>
+      <button data-pane="agent" role="tab"><svg class="ico"><use href="#i-chat"/></svg>Asesor</button>
+    </div>
+
+    <div class="pane on" id="p-track">
+      <h3>Rastrea tu envío</h3>
+      <form id="fTrack">
+        <label for="guia">Número de guía</label>
+        <div class="row" style="margin-top:0">
+          <div><input id="guia" placeholder="Ej. OGC-104582" required autocomplete="off"></div>
+          <button class="btn" type="submit">Rastrear</button>
+        </div>
+      </form>
+      <p class="note">¿No tienes tu número de guía? <a href="#" data-agent="No tengo mi número de guía, ¿me ayudan a ubicar mi envío?">Te ayudamos a encontrarlo</a></p>
+    </div>
+
+    <div class="pane" id="p-quote">
+      <form id="fQuote">
+        <div class="fields">
+          <div><label for="qFrom">Origen</label><select id="qFrom"></select></div>
+          <div><label for="qTo">Destino</label><select id="qTo"></select></div>
+        </div>
+        <div class="fields four" style="margin-top:14px">
+          <div><label for="qKg">Peso kg</label><input id="qKg" type="number" min="0.5" step="0.1" value="4" required></div>
+          <div><label for="qL">Largo cm</label><input id="qL" type="number" min="1" value="40"></div>
+          <div><label for="qW">Ancho cm</label><input id="qW" type="number" min="1" value="30"></div>
+          <div><label for="qH">Alto cm</label><input id="qH" type="number" min="1" value="25"></div>
+        </div>
+        <div class="row">
+          <div><label for="qSvc">Servicio</label><select id="qSvc"><option value="eco">Económico</option><option value="exp">Express</option></select></div>
+          <button class="btn" type="submit">Calcular</button>
+        </div>
+      </form>
+      <div class="qout" id="qOut">
+        <div><div class="qprice" id="qPrice"></div><div class="qmeta" id="qMeta"></div></div>
+        <a class="btn out" id="qBook" href="#">Reservar</a>
+      </div>
+      <p class="note">Precio de referencia. Se cobra el mayor entre peso real y volumétrico (largo × ancho × alto ÷ 5000).</p>
+    </div>
+
+    <div class="pane" id="p-agent">
+      <h3>Habla con un asesor</h3>
+      <p><span class="online">Asesores disponibles</span></p>
+      <p style="margin:8px 0 20px;color:var(--text)">Escríbenos aquí mismo y una persona de nuestro equipo te responde.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn" href="#" data-agent="">Iniciar chat</a>
+        <a class="btn out" href="#" data-call>Llamar</a>
+      </div>
+    </div>
   </div>
 </div></section>
 
 <div class="quick"><div class="in">
   <a class="qa" href="#rastrear" data-tab="quote"><svg class="ico"><use href="#i-box"/></svg>Enviar un paquete</a>
-  <a class="qa" href="#" data-agent="Quiero programar una recolección."><svg class="ico" viewBox="0 0 24 24"><path d="M1 6h13v10H1zM14 10h4l3 3v3h-7z"/><circle cx="5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Programar recolección</a>
-  <a class="qa" href="#" data-agent="Quiero información sobre el casillero internacional."><svg class="ico" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM4 9h16M10 6h4M10 13h4"/></svg>Pedir mi casillero</a>
-  <a class="qa" href="#" data-agent="Quiero información sobre envíos para mi empresa."><svg class="ico" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg>Envíos para empresas</a>
+  <a class="qa" href="#" data-agent="Quiero programar una recolección."><svg class="ico"><use href="#i-truck"/></svg>Programar recolección</a>
+  <a class="qa" href="#" data-agent="Quiero información sobre el casillero internacional."><svg class="ico"><use href="#i-locker"/></svg>Solicitar casillero</a>
+  <a class="qa" href="#" data-agent="Quiero información sobre envíos para mi empresa."><svg class="ico"><use href="#i-build"/></svg>Envíos para empresas</a>
 </div></div>
 
 <section class="band" id="servicios"><div class="in">
   <div class="head">
-    <h2>Desde un sobre hasta un contenedor</h2>
-    <p>Te ayudamos a escoger la forma más rápida o más económica, según lo que envías y cuándo lo necesitas allá.</p>
+    <h2>Soluciones de envío para personas y empresas</h2>
+    <p class="lede">Te ayudamos a elegir la opción más rápida o más económica según lo que envías y cuándo debe llegar.</p>
   </div>
   <div class="svc" id="svcList"></div>
 </div></section>
 
-<section class="band route-band" id="como"><div class="in">
-  <h2 style="max-width:16ch">De tu puerta a la suya, en cuatro paradas</h2>
-  <div class="route">
-    <svg class="token" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" fill="var(--tape)" stroke="#141414" stroke-width="2"/><path d="M1 8h22M12 1v7" stroke="#141414" stroke-width="2"/></svg>
-    <div class="stop"><div class="dot"><svg class="ico" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg></div><h3>Cotizas</h3><p>Aquí en la página o con un asesor. Sabes el precio antes de enviar.</p></div>
-    <div class="stop"><div class="dot"><svg class="ico" viewBox="0 0 24 24"><path d="M1 6h13v10H1zM14 10h4l3 3v3h-7z"/><circle cx="5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3>Recogemos</h3><p>Pasamos por tu casa u oficina, o lo dejas en nuestro punto.</p></div>
-    <div class="stop"><div class="dot"><svg class="ico" viewBox="0 0 24 24"><path d="M2 16l20-6-3-3-7 2-6-4-2 1 4 5-4 1-2-1-1 1z"/></svg></div><h3>Viaja</h3><p>Lo despachamos y resolvemos la aduana. Tú lo sigues con tu guía.</p></div>
-    <div class="stop"><div class="dot"><svg class="ico" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v10H3z"/><path d="M9 21v-6h6v6"/></svg></div><h3>Llega</h3><p>Entregamos en la puerta de tu destinatario y te avisamos.</p></div>
+<section class="band proc" id="como"><div class="in">
+  <div class="head" style="margin-bottom:0">
+    <h2>Así funciona tu envío</h2>
+    <p class="lede">Un proceso simple y con seguimiento, desde que cotizas hasta la entrega.</p>
+  </div>
+  <div class="steps">
+    <div class="st"><div class="c"><svg class="ico"><use href="#i-calc"/></svg></div><h3>Cotiza</h3><p>En línea o con un asesor. Conoces el precio antes de enviar.</p></div>
+    <div class="st"><div class="c"><svg class="ico"><use href="#i-truck"/></svg></div><h3>Recogemos</h3><p>Pasamos por tu paquete o lo entregas en nuestra oficina.</p></div>
+    <div class="st"><div class="c"><svg class="ico"><use href="#i-plane"/></svg></div><h3>Despachamos</h3><p>Gestionamos la aduana y lo enviamos por la ruta elegida.</p></div>
+    <div class="st"><div class="c"><svg class="ico"><use href="#i-home"/></svg></div><h3>Entregamos</h3><p>Llega a la puerta de tu destinatario y te confirmamos.</p></div>
   </div>
 </div></section>
 
 <section class="band" id="rutas"><div class="in">
   <div class="head">
     <h2>Rutas y tiempos de entrega</h2>
-    <p>Los destinos a los que más enviamos. ¿El tuyo no está? Escríbenos, seguramente también llegamos.</p>
+    <p class="lede">Nuestros destinos principales. Si no ves el tuyo, consúltanos.</p>
   </div>
   <div class="board"><table>
-    <thead><tr><th>Destino</th><th>Económico</th><th>Express</th><th>Desde</th></tr></thead>
+    <thead><tr><th>Destino</th><th>Económico</th><th>Express</th><th>Tarifa desde</th></tr></thead>
     <tbody id="routes"></tbody>
   </table></div>
-  <div class="board-foot"><span class="sample">Tiempos en días hábiles desde que recibimos el paquete. Datos de ejemplo.</span><a class="note" style="margin:0" href="#rastrear" data-tab="quote"><b>Cotiza tu ruta →</b></a></div>
+  <div class="board-foot"><span class="sample">Días hábiles desde la recepción del paquete. Datos de ejemplo.</span><a class="link" href="#rastrear" data-tab="quote">Cotizar mi envío →</a></div>
 </div></section>
 
 <section class="band human"><div class="in">
   <div>
-    <h2>Aquí te contesta una persona</h2>
-    <p class="big">Desde que preguntas el precio hasta que tu paquete llega, hablas con alguien de nuestro equipo que conoce tu envío.</p>
-    <ul class="ticks">
-      <li>Respuesta por chat y WhatsApp en minutos</li>
-      <li>Recolección a domicilio</li>
-      <li>Ayuda con documentos y aduana</li>
-      <li>Embalaje y seguro si los necesitas</li>
+    <h2>Atención personal en cada envío</h2>
+    <p class="lede">No eres un número de guía. Un asesor de nuestro equipo conoce tu envío y te responde directamente.</p>
+    <ul class="checks">
+      <li><svg class="ico"><use href="#i-check"/></svg>Respuesta en minutos</li>
+      <li><svg class="ico"><use href="#i-check"/></svg>Recolección a domicilio</li>
+      <li><svg class="ico"><use href="#i-check"/></svg>Asesoría en aduana</li>
+      <li><svg class="ico"><use href="#i-check"/></svg>Embalaje y seguro opcionales</li>
     </ul>
-    <a class="btn" href="#" data-agent="">Habla con un asesor</a>
   </div>
-  <div class="phone" aria-hidden="true">
-    <div class="phone-h"><span class="av" style="width:36px;height:36px;font-size:14px">OG</span>O Globo Cargo<span class="online" style="margin-left:auto;font-size:13px;color:#7fe0a3">En línea</span></div>
-    <div class="phone-b">
-      <div class="msg me">Hola, ¿cuánto me sale enviar una caja de 6 kg a Bogotá?</div>
-      <div class="msg bot">¡Hola! Con gusto. ¿Me das las medidas de la caja? Así te doy el precio exacto y te agendo la recolección.</div>
-      <div class="msg me">50 × 40 × 30 cm</div>
-      <div class="msg bot">Listo. Te paso el precio por el chat y mañana pasamos por ella.</div>
-    </div>
+  <div class="ways">
+    <a class="way" href="#" data-agent=""><svg class="ico"><use href="#i-chat"/></svg><div><b>Chat en línea</b><span>Escríbenos desde esta página</span></div><i>→</i></a>
+    <a class="way" href="#" id="wayWA" target="_blank" rel="noopener"><svg class="ico" style="fill:currentColor;stroke:none"><use href="#i-wa"/></svg><div><b>WhatsApp</b><span id="wayWAn"></span></div><i>→</i></a>
+    <a class="way" href="#" data-call-way><svg class="ico" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><div><b>Teléfono</b><span id="wayTel"></span></div><i>→</i></a>
   </div>
 </div></section>
 
 <section class="band" id="resenas"><div class="in rv-in">
   <div class="score">
+    <h2>Lo que dicen nuestros clientes</h2>
     <b id="avg"></b>
-    <div class="stars" id="avgStars" style="margin:12px 0 6px"></div>
+    <div class="stars" id="avgStars" style="margin:10px 0 6px"></div>
     <div class="sample" id="avgN"></div>
-    <h2 style="font-size:34px;margin-top:28px">Lo que dicen nuestros clientes</h2>
   </div>
   <div>
     <div class="track" id="rvTrack" tabindex="0" aria-label="Reseñas"></div>
@@ -485,62 +457,62 @@ footer a:hover{color:#fff}
   </div>
 </div></section>
 
-<section class="band" id="ayuda" style="padding-top:0"><div class="in faq-in">
+<section class="band faq-band" id="ayuda"><div class="in faq-in">
   <div>
-    <h2>Lo que más nos preguntan</h2>
-    <p style="margin:18px 0 26px;font-size:19px">¿Tu duda no está aquí? Pregúntanos por el chat.</p>
-    <a class="btn w" href="#" data-agent="">Preguntar a un asesor</a>
+    <h2>Preguntas frecuentes</h2>
+    <p class="lede" style="margin-bottom:26px">¿No encuentras tu respuesta? Escríbele a un asesor.</p>
+    <a class="btn out" href="#" data-agent="">Preguntar a un asesor</a>
   </div>
   <div class="faq">
-    <details><summary>¿Cuánto tarda un envío?</summary><p>Depende del destino y del servicio. Express es el más rápido; económico y marítimo tardan más pero cuestan menos. Mira la tabla de rutas o pregúntanos por tu destino.</p></details>
-    <details><summary>¿Cómo calculan el precio?</summary><p>Tomamos el mayor entre el peso real y el peso volumétrico (largo × ancho × alto en cm, dividido entre 5000) y lo multiplicamos por la tarifa del destino y el servicio.</p></details>
-    <details><summary>¿Qué no puedo enviar?</summary><p>Lo que prohíben aduanas y aerolíneas: inflamables, armas, dinero en efectivo, perecederos, entre otros. Si tienes dudas, pregúntanos antes de empacar.</p></details>
-    <details><summary>¿Pasan a recoger mi paquete?</summary><p>Sí, en las zonas donde operamos. Escríbenos tu dirección y el horario que te sirve.</p></details>
-    <details><summary>¿Cómo sigo mi envío?</summary><p>Con tu número de guía en la parte de arriba de esta página, o preguntándole a tu asesor.</p></details>
-    <details><summary>¿Cómo pago?</summary><p>Tu asesor te indica los medios de pago al confirmar la cotización.</p></details>
+    <details><summary>¿Cuánto tarda un envío internacional?</summary><p>Depende del destino y del servicio. Express es el más rápido; económico y marítimo tardan más con menor costo. Consulta la tabla de rutas o pregúntanos por tu destino.</p></details>
+    <details><summary>¿Cómo se calcula el precio?</summary><p>Se toma el mayor entre el peso real y el peso volumétrico (largo × ancho × alto en cm, dividido entre 5000), según el destino y el servicio elegido.</p></details>
+    <details><summary>¿Qué artículos no puedo enviar?</summary><p>Los prohibidos o restringidos por aduanas y aerolíneas: inflamables, armas, dinero en efectivo, perecederos, entre otros. Consulta con un asesor antes de empacar.</p></details>
+    <details><summary>¿Recogen el paquete a domicilio?</summary><p>Sí, en las zonas donde operamos. Indícanos tu dirección y el horario que prefieres.</p></details>
+    <details><summary>¿Cómo rastreo mi envío?</summary><p>Con tu número de guía en la parte superior de esta página, o consultando a tu asesor.</p></details>
+    <details><summary>¿Qué medios de pago aceptan?</summary><p>Tu asesor te indica los medios de pago disponibles al confirmar la cotización.</p></details>
   </div>
 </div></section>
 
-<section class="band contact" id="contacto"><div class="in c-in">
+<section class="band" id="contacto"><div class="in c-in">
   <div>
-    <h2>Cuéntanos qué quieres enviar</h2>
-    <p style="margin-top:16px;font-size:19px">Te llamamos o te escribimos con el precio y los pasos.</p>
+    <h2>Solicita tu cotización</h2>
+    <p class="lede">Déjanos tus datos y un asesor te contacta con el precio y los pasos a seguir.</p>
     <ul class="cinfo" id="cinfo"></ul>
   </div>
   <form class="form" id="fContact">
     <div><label for="cN">Nombre</label><input id="cN" required autocomplete="name"></div>
     <div><label for="cP">Teléfono o WhatsApp</label><input id="cP" type="tel" required autocomplete="tel"></div>
-    <div class="full"><label for="cE">Correo (opcional)</label><input id="cE" type="email" autocomplete="email"></div>
-    <div class="full"><label for="cT">Qué envías</label><select id="cT"><option>Un paquete personal</option><option>Documentos</option><option>Mercancía o carga</option><option>Envíos frecuentes de mi empresa</option></select></div>
-    <div class="full"><label for="cM">Detalles</label><textarea id="cM" placeholder="Desde dónde, hacia dónde, peso aproximado…"></textarea></div>
-    <div class="full"><button class="btn" type="submit">Enviar a un asesor</button></div>
-    <div class="full form-ok" id="cOk">Listo. Abrimos WhatsApp con tu mensaje. Si no se abrió, escríbenos al número de la izquierda.</div>
+    <div class="full"><label for="cE">Correo electrónico (opcional)</label><input id="cE" type="email" autocomplete="email"></div>
+    <div class="full"><label for="cT">Tipo de envío</label><select id="cT"><option>Paquete personal</option><option>Documentos</option><option>Mercancía o carga</option><option>Envíos frecuentes de empresa</option></select></div>
+    <div class="full"><label for="cM">Detalles</label><textarea id="cM" placeholder="Origen, destino, peso aproximado…"></textarea></div>
+    <div class="full"><button class="btn" type="submit">Enviar solicitud</button></div>
+    <div class="full form-ok" id="cOk">Abrimos WhatsApp con tu solicitud. Si no se abrió, escríbenos al número indicado.</div>
   </form>
 </div></section>
 
 <footer><div class="in">
   <div class="f-top">
     <div>
-      <div class="logo" style="color:#fff">O Globo Cargo</div>
-      <p style="margin-top:12px;max-width:30ch">Envíos internacionales puerta a puerta, con una persona que te atiende.</p>
+      <img class="f-logo" src="img/logo-blanco.png" alt="O'Globo Cargo" width="148" height="46">
+      <p style="margin-top:16px;max-width:32ch">Envíos internacionales puerta a puerta, con atención personal.</p>
       <div class="fsoc" data-social></div>
     </div>
     <div><h4>Envíos</h4><ul><li><a href="#rastrear" data-tab="quote">Cotizar</a></li><li><a href="#rastrear" data-tab="track">Rastrear</a></li><li><a href="#" data-agent="Quiero programar una recolección.">Recolección</a></li></ul></div>
     <div><h4>Servicios</h4><ul><li><a href="#servicios">Courier aéreo</a></li><li><a href="#servicios">Carga marítima</a></li><li><a href="#servicios">Casillero</a></li></ul></div>
     <div><h4>Ayuda</h4><ul><li><a href="#ayuda">Preguntas frecuentes</a></li><li><a href="#contacto">Contacto</a></li><li><a href="#" data-agent="">Chat con un asesor</a></li></ul></div>
   </div>
-  <div class="f-bot"><span>© <span id="yr"></span> O Globo Cargo</span><span>Términos y condiciones · Privacidad</span></div>
+  <div class="f-bot"><span>© <span id="yr"></span> O'Globo Cargo. Todos los derechos reservados.</span><span>Términos y condiciones · Privacidad</span></div>
 </div></footer>
 
 <button class="chat-btn" id="chatBtn"><span class="d"><svg class="ico"><use href="#i-chat"/></svg></span>Habla con un asesor</button>
-<div class="chat" id="chat" role="dialog" aria-label="Chat con O Globo Cargo">
-  <div class="chat-h"><div class="av">OG</div><div><b>O Globo Cargo</b><small>En línea · respondemos en minutos</small></div><button id="chatX" aria-label="Cerrar chat">×</button></div>
+<div class="chat" id="chat" role="dialog" aria-label="Chat con O'Globo Cargo">
+  <div class="chat-h"><div class="av">OG</div><div><b>O'Globo Cargo</b><small>En línea · respondemos en minutos</small></div><button id="chatX" aria-label="Cerrar chat">×</button></div>
   <div class="chat-b" id="chatLog" aria-live="polite"></div>
   <form class="chat-in" id="chatForm">
     <textarea id="chatTxt" rows="1" placeholder="Escribe tu mensaje…" aria-label="Mensaje"></textarea>
     <button type="submit" id="chatSend" aria-label="Enviar" disabled><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7-7-1z"/></svg></button>
   </form>
-  <div class="chat-f">Un asesor de nuestro equipo sigue la conversación contigo.</div>
+  <div class="chat-f">Un asesor de nuestro equipo continúa la conversación contigo.</div>
 </div>
 
 <script>
@@ -574,22 +546,18 @@ const CFG = {
   expressX: 1.7,                       // express cuesta X veces el económico
   minimo: 15,                          // USD
   servicios: [
-    {t:"Courier aéreo", d:"Paquetes y documentos que tienen que llegar pronto, con seguimiento de principio a fin.", a:"Cotizar", tab:"quote",
-     svg:'<path d="M6 36l44-14-6-7-16 5-13-9-5 3 9 11-10 3-5-3-3 3z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 46h40" stroke="var(--tape)" stroke-width="3"/>'},
-    {t:"Carga marítima", d:"Lo más económico para volumen: cajas grandes, mercancía y mudanzas.", a:"Pedir precio", msg:"Quiero cotizar carga marítima.",
-     svg:'<path d="M8 34h40l-6 10H14z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 34V24h10v10M28 34V18h10v16" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M4 50c4 0 4-2 8-2s4 2 8 2 4-2 8-2 4 2 8 2 4-2 8-2 4 2 8 2" fill="none" stroke="var(--tape)" stroke-width="3"/>'},
-    {t:"Casillero internacional", d:"Compra en tiendas de afuera, lo recibimos en nuestra bodega y te lo llevamos.", a:"Pedir casillero", msg:"Quiero información sobre el casillero internacional.",
-     svg:'<rect x="10" y="8" width="36" height="40" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 22h36M10 36h36" stroke="currentColor" stroke-width="2.5"/><rect x="24" y="12" width="8" height="5" fill="var(--tape)"/>'},
-    {t:"Gestión aduanera", d:"Documentos, declaraciones e impuestos resueltos para que tu envío no se quede parado.", a:"Asesoría", msg:"Necesito ayuda con la aduana de mi envío.",
-     svg:'<path d="M14 6h22l8 8v36H14z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 22h18M20 29h18M20 36h10" stroke="currentColor" stroke-width="2.5"/><circle cx="40" cy="42" r="7" fill="var(--tape)"/>'},
-    {t:"Envíos para empresas", d:"Tarifas por volumen, recolección programada y un asesor fijo para tu cuenta.", a:"Hablar con ventas", msg:"Quiero información sobre envíos para mi empresa.",
-     svg:'<path d="M8 48V22l14-8v34M22 48V8h24v40M4 48h48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M29 16h4M37 16h4M29 24h4M37 24h4M29 32h4M37 32h4" stroke="var(--tape)" stroke-width="3"/>'}
+    {i:"i-plane",  t:"Courier aéreo",           d:"Paquetes y documentos con tiempos de entrega cortos y seguimiento de principio a fin.", a:"Cotizar", tab:"quote"},
+    {i:"i-ship",   t:"Carga marítima",          d:"La opción más económica para volumen: cajas grandes, mercancía y mudanzas.", a:"Solicitar cotización", msg:"Quiero cotizar carga marítima."},
+    {i:"i-locker", t:"Casillero internacional", d:"Compra en tiendas del exterior, lo recibimos en nuestra bodega y te lo entregamos.", a:"Solicitar casillero", msg:"Quiero información sobre el casillero internacional."},
+    {i:"i-doc",    t:"Gestión aduanera",        d:"Documentos, declaraciones e impuestos gestionados para que tu envío no se detenga.", a:"Consultar", msg:"Necesito asesoría con la aduana de mi envío."},
+    {i:"i-build",  t:"Soluciones empresariales",d:"Tarifas por volumen, recolección programada y un ejecutivo de cuenta dedicado.", a:"Hablar con ventas", msg:"Quiero información sobre envíos para mi empresa."},
+    {i:"i-shield", t:"Embalaje y seguro",       d:"Protegemos tu mercancía con embalaje adecuado y seguro de carga opcional.", a:"Consultar", msg:"Quiero información sobre embalaje y seguro."}
   ],
   // RESEÑAS: reemplazar por reseñas reales de clientes y poner ejemplo:false
   resenas: [
-    {nombre:"Nombre Cliente", ciudad:"Ciudad", estrellas:5, texto:"Aquí va la reseña real de un cliente. Las que hablan de algo concreto, como el tiempo de entrega o la atención, son las que más convencen.", ejemplo:true},
+    {nombre:"Nombre Cliente", ciudad:"Ciudad", estrellas:5, texto:"Aquí va la reseña real de un cliente. Las que mencionan algo concreto, como el tiempo de entrega o la atención, son las que más convencen.", ejemplo:true},
     {nombre:"Nombre Cliente", ciudad:"Ciudad", estrellas:5, texto:"Copien aquí reseñas reales de Google, Instagram o WhatsApp, con permiso del cliente.", ejemplo:true},
-    {nombre:"Nombre Cliente", ciudad:"Ciudad", estrellas:5, texto:"Incluyan la ciudad o la ruta del envío: da más confianza a quien está leyendo.", ejemplo:true}
+    {nombre:"Nombre Cliente", ciudad:"Ciudad", estrellas:5, texto:"Incluyan la ciudad o la ruta del envío: genera más confianza en quien lee.", ejemplo:true}
   ]
 };
 /* ======================================================================= */
@@ -597,25 +565,25 @@ const CFG = {
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const wa = t => `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t)}`;
+const tel = "tel:" + CFG.telefono.replace(/\s/g, "");
 
-// código de barras de la etiqueta
-{ let s = 7, x = 10, h = ""; while (x < 160) { s = s * 16807 % 2147483647; const w = 1 + s % 3; h += `<rect x="${x}" y="92" width="${w}" height="36"/>`; x += w + 1 + (s >> 3) % 3; } $("#barcode").innerHTML = h; }
-
-// redes
+// redes y contacto rápido
 const socI = {instagram:"i-ig", facebook:"i-fb", tiktok:"i-tt"};
 const socHTML = Object.entries(CFG.redes).filter(([,u]) => u).map(([k,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${k}"><svg><use href="#${socI[k]}"/></svg></a>`).join("")
   + `<a href="${wa("Hola")}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>`;
 $$("[data-social]").forEach(el => el.innerHTML = socHTML);
 $("#topHours").textContent = CFG.horario;
-$$("[data-call]").forEach(a => { a.href = "tel:" + CFG.telefono.replace(/\s/g,""); a.textContent = "Llamar " + CFG.telefono; });
+$$("[data-call]").forEach(a => { a.href = tel; a.textContent = "Llamar " + CFG.telefono; });
+$("[data-call-way]").href = tel; $("#wayTel").textContent = CFG.telefono;
+$("#wayWA").href = wa("Hola, quiero información sobre un envío."); $("#wayWAn").textContent = "+" + CFG.whatsapp;
 
 // servicios
-$("#svcList").innerHTML = CFG.servicios.map(s => `<a class="srow" href="#rastrear" ${s.tab ? `data-tab="${s.tab}"` : `data-agent="${esc(s.msg)}"`}><span class="pic-s"><svg viewBox="0 0 56 56">${s.svg}</svg></span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><span class="more">${esc(s.a)} <i>→</i></span></a>`).join("");
+$("#svcList").innerHTML = CFG.servicios.map(s => `<div class="s"><svg class="ico"><use href="#${s.i}"/></svg><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><a class="link" href="#rastrear" ${s.tab ? `data-tab="${s.tab}"` : `data-agent="${esc(s.msg)}"`}>${esc(s.a)} →</a></div>`).join("");
 
 // rutas
 $("#routes").innerHTML = CFG.rutas.map(r => `<tr><td>${esc(r.pais)}</td><td class="n">${esc(r.eco)} días</td><td class="n ex">${esc(r.exp)} días</td><td class="n">USD ${r.desde.toFixed(2)}/kg</td></tr>`).join("");
 
-// pestañas
+// pestañas y enlaces
 function setPane(p){
   $$(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.pane === p));
   $$(".pane").forEach(x => x.classList.toggle("on", x.id === "p-" + p));
@@ -648,15 +616,14 @@ $("#fQuote").onsubmit = e => {
   const svc = exp ? "Express" : "Económico";
   $("#qPrice").textContent = "USD " + precio.toFixed(2);
   $("#qMeta").textContent = `${svc} · ${peso.toFixed(1)} kg cobrables · ${exp ? r.exp : r.eco} días hábiles`;
-  const resumen = `Quiero reservar un envío.\nRuta: ${$("#qFrom").value} a ${r.pais}\nServicio: ${svc}\nPeso: ${kg} kg, medidas ${$("#qL").value}×${$("#qW").value}×${$("#qH").value} cm\nPrecio de referencia: USD ${precio.toFixed(2)}`;
-  $("#qBook").dataset.agent = resumen;
+  $("#qBook").dataset.agent = `Quiero reservar un envío.\nRuta: ${$("#qFrom").value} a ${r.pais}\nServicio: ${svc}\nPeso: ${kg} kg, medidas ${$("#qL").value}×${$("#qW").value}×${$("#qH").value} cm\nPrecio de referencia: USD ${precio.toFixed(2)}`;
   $("#qOut").classList.add("on");
 };
 
 // reseñas
 const R = CFG.resenas;
 const star = n => Array.from({length:5}, (_,i) => `<svg style="opacity:${i < n ? 1 : .25}"><use href="#i-star"/></svg>`).join("");
-$("#rvTrack").innerHTML = R.map(r => `<article class="rv">${r.ejemplo ? '<span class="tag-ej">Reseña de ejemplo</span>' : ""}<q>${esc(r.texto)}</q><div class="who"><span class="av">${esc(r.nombre.split(" ").map(w => w[0]).join("").slice(0,2))}</span><div><b>${esc(r.nombre)}</b><span>${esc(r.ciudad)}</span></div><div class="stars" style="margin-left:auto">${star(r.estrellas)}</div></div></article>`).join("");
+$("#rvTrack").innerHTML = R.map(r => `<article class="rv">${r.ejemplo ? '<span class="tag-ej">Reseña de ejemplo</span>' : ""}<div class="stars" style="margin-bottom:14px">${star(r.estrellas)}</div><q>${esc(r.texto)}</q><div class="who"><span class="av">${esc(r.nombre.split(" ").map(w => w[0]).join("").slice(0,2))}</span><div><b>${esc(r.nombre)}</b><span>${esc(r.ciudad)}</span></div></div></article>`).join("");
 const avg = R.reduce((a,r) => a + r.estrellas, 0) / R.length;
 $("#avg").textContent = avg.toFixed(1).replace(".", ",");
 $("#avgStars").innerHTML = star(Math.round(avg));
@@ -703,7 +670,7 @@ const hora = () => new Date().toLocaleTimeString("es", {hour:"2-digit", minute:"
 const down = () => log.scrollTop = log.scrollHeight;
 function addMsg(text, who){
   log.insertAdjacentHTML("beforeend", `<div class="msg ${who}">${esc(text)}</div><div class="msg-t ${who}">${hora()}</div>`);
-  lead.historial.push((who === "me" ? "Cliente: " : "O Globo Cargo: ") + text); down();
+  lead.historial.push((who === "me" ? "Cliente: " : "O'Globo Cargo: ") + text); down();
 }
 function bot(text, extra){
   return new Promise(res => {
@@ -715,7 +682,7 @@ const OPTS = ["Cotizar un envío", "¿Dónde está mi paquete?", "Programar reco
 const optsHTML = l => `<div class="opts">${l.map(o => `<button type="button" data-opt="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
 function startChat(){
   if (started) return busy; started = true;
-  busy = bot("¡Hola! Bienvenido a O Globo Cargo. ¿En qué te podemos ayudar?", optsHTML(OPTS));
+  busy = bot("¡Hola! Bienvenido a O'Globo Cargo. ¿En qué te podemos ayudar?", optsHTML(OPTS));
   return busy;
 }
 function openChat(prefill){
@@ -730,9 +697,9 @@ async function handle(text){
   if (stage === "start") {
     lead.motivo = text;
     const g = text.match(/gu[ií]a es (\S+)/i);
-    if (g) { lead.guia = g[1]; stage = "nombre"; await bot("Gracias, ya tenemos tu guía. ¿Cuál es tu nombre?"); }
+    if (g) { lead.guia = g[1]; stage = "nombre"; await bot("Gracias, ya tenemos tu número de guía. ¿Cuál es tu nombre?"); }
     else if (/paquete|rastre|gu[ií]a|d[oó]nde est/i.test(text)) { stage = "guia"; await bot("Con gusto lo revisamos. ¿Cuál es tu número de guía?"); }
-    else if (/cotiz|precio|cu[aá]nto|reservar/i.test(text)) { stage = "nombre"; await bot("Perfecto. Un asesor te confirma el precio exacto. Si quieres, cuéntanos desde dónde, hacia dónde y el peso aproximado.\n\nMientras tanto, ¿cuál es tu nombre?"); }
+    else if (/cotiz|precio|cu[aá]nto|reservar/i.test(text)) { stage = "nombre"; await bot("Perfecto. Un asesor te confirma el precio exacto. Si quieres, indícanos origen, destino y peso aproximado.\n\nMientras tanto, ¿cuál es tu nombre?"); }
     else { stage = "nombre"; await bot("Claro, te ayudamos. ¿Cuál es tu nombre?"); }
   } else if (stage === "guia") {
     lead.guia = text; stage = "nombre"; await bot("Gracias. ¿Cuál es tu nombre?");
@@ -742,11 +709,11 @@ async function handle(text){
   } else if (stage === "tel") {
     lead.tel = text; stage = "done"; sendLead();
     const resumen = `Hola, soy ${lead.nombre}. ${lead.motivo}${lead.guia && !lead.motivo.includes(lead.guia) ? "\nGuía: " + lead.guia : ""}\nTeléfono: ${lead.tel}`;
-    await bot(`Listo, ${lead.nombre}. Un asesor te atiende ahora mismo. Sigue la conversación con él por WhatsApp; ya tiene todos tus datos.`,
-      `<div class="handoff"><a href="${wa(resumen)}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Seguir con un asesor</a></div>`);
+    await bot(`Listo, ${lead.nombre}. Un asesor te atiende ahora. Continúa la conversación por WhatsApp; ya tiene todos tus datos.`,
+      `<div class="handoff"><a href="${wa(resumen)}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Continuar con un asesor</a></div>`);
   } else {
     sendLead();
-    await bot("Recibido, se lo pasamos a tu asesor. También puedes seguir directo por WhatsApp con el botón de arriba.");
+    await bot("Recibido, se lo pasamos a tu asesor. También puedes continuar directamente por WhatsApp con el botón de arriba.");
   }
 }
 function sendLead(){
