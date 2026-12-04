@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Globo Cargo — Envíos internacionales rápidos y seguros</title>
+<meta name="description" content="Cotiza, envía y rastrea tus paquetes internacionales con O Globo Cargo. Recogemos, consolidamos y entregamos puerta a puerta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f3a;--blue:#1456f0;--orange:#ff7a1a;--bg:#f5f7fb;--ink:#14213d;--mute:#5b6b85;--line:#e2e8f2;--ok:#16a34a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:600;border:0;cursor:pointer;font-size:1rem;transition:.15s}
+.btn-o{background:var(--orange);color:#fff}.btn-o:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-g{background:#25d366;color:#fff}
+.btn-w{background:#fff;color:var(--navy)}
+header{position:sticky;top:0;z-index:20;background:rgba(11,31,58,.97);backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;color:#fff}
+.logo{font-family:Sora;font-weight:800;font-size:1.25rem}.logo b{color:var(--orange)}
+.nav nav{display:flex;gap:26px;font-size:.93rem;opacity:.9}
+@media(max-width:820px){.nav nav{display:none}}
+/* hero */
+.hero{background:radial-gradient(1000px 500px at 85% -10%,#1d4fbf 0%,transparent 60%),var(--navy);color:#fff;padding:64px 0 90px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.tag{display:inline-block;background:rgba(255,255,255,.12);padding:6px 14px;border-radius:99px;font-size:.82rem;margin-bottom:18px}
+.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p.lead{margin:18px 0 26px;font-size:1.1rem;opacity:.88;max-width:520px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.checks{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;font-size:.9rem;opacity:.9}
+.card{background:#fff;color:var(--ink);border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.tabs{display:flex;background:var(--bg);border-radius:12px;padding:4px;margin-bottom:18px}
+.tabs button{flex:1;padding:10px;border:0;background:none;border-radius:9px;font-weight:600;color:var(--mute);cursor:pointer;font-size:.95rem}
+.tabs button.on{background:#fff;color:var(--blue);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+label{display:block;font-size:.8rem;font-weight:600;color:var(--mute);margin:12px 0 5px}
+input,select{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus{outline:2px solid var(--blue);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res{margin-top:16px;background:#eef4ff;border:1px solid #cfdcff;border-radius:12px;padding:14px;display:none}
+.res .p{font-family:Sora;font-size:1.7rem;font-weight:800;color:var(--blue)}
+.res small{color:var(--mute);display:block;margin-top:4px}
+.card .btn{width:100%;margin-top:14px}
+.pane{display:none}.pane.on{display:block}
+.timeline{margin-top:16px;display:none}
+.timeline li{list-style:none;padding:8px 0 8px 26px;position:relative;font-size:.92rem;color:var(--mute)}
+.timeline li:before{content:"";position:absolute;left:0;top:13px;width:12px;height:12px;border-radius:50%;background:var(--line)}
+.timeline li.d{color:var(--ink)}.timeline li.d:before{background:var(--ok)}
+/* sections */
+section{padding:76px 0}
+.sec-h{text-align:center;max-width:640px;margin:0 auto 44px}
+.sec-h h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}
+.sec-h p{color:var(--mute);margin-top:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+.svc{border:1px solid var(--line);border-radius:18px;padding:26px;transition:.2s;background:#fff}
+.svc:hover{box-shadow:0 14px 34px rgba(11,31,58,.1);transform:translateY(-3px)}
+.ico{width:48px;height:48px;border-radius:12px;background:#eef4ff;display:grid;place-items:center;font-size:1.5rem;margin-bottom:14px}
+.svc h3{margin-bottom:8px;font-size:1.15rem}.svc p{color:var(--mute);font-size:.95rem}
+.alt{background:var(--bg)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+.step{background:#fff;border-radius:16px;padding:22px;counter-increment:s}
+.step:before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;margin-bottom:12px}
+.step h3{font-size:1rem;margin-bottom:6px}.step p{font-size:.9rem;color:var(--mute)}
+.stats{background:var(--navy);color:#fff;padding:44px 0}
+.stats .grid3{grid-template-columns:repeat(4,1fr);text-align:center}
+@media(max-width:700px){.stats .grid3{grid-template-columns:1fr 1fr}}
+.stats b{display:block;font-family:Sora;font-size:2rem;color:var(--orange)}.stats span{font-size:.88rem;opacity:.8}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px;background:#fff}
+.faq summary{font-weight:600;cursor:pointer}.faq p{margin-top:10px;color:var(--mute)}
+.faq{max-width:760px;margin:auto}
+.final{background:linear-gradient(135deg,var(--blue),#0b3aa8);color:#fff;text-align:center;border-radius:24px;padding:54px 24px}
+.final h2{font-size:clamp(1.6rem,3.4vw,2.4rem);margin-bottom:12px}.final p{opacity:.9;margin-bottom:24px}
+footer{background:var(--navy);color:#cbd5e8;padding:40px 0;font-size:.9rem}
+.fgrid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;background:#25d366;color:#fff;border-radius:99px;padding:14px 20px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.note{font-size:.72rem;color:var(--mute);margin-top:10px}
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <a class="logo" href="#">O Globo <b>Cargo</b></a>
+  <nav><a href="#servicios">Servicios</a><a href="#como">Cómo funciona</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a></nav>
+  <a class="btn btn-o" style="padding:10px 18px" href="#cotizar">Cotizar</a>
+</div></header>
+
+<div class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="tag">📦 Envíos internacionales puerta a puerta</span>
+    <h1>Envía tu carga al mundo <em>sin complicaciones</em></h1>
+    <p class="lead">Cotiza en segundos, recogemos tu paquete y lo rastreas en tiempo real hasta la puerta de tu destinatario.</p>
+    <div class="cta-row">
+      <a class="btn btn-o" href="#cotizar">Cotizar mi envío</a>
+      <a class="btn btn-g" id="waHero" href="#">💬 Hablar por WhatsApp</a>
+    </div>
+    <div class="checks"><span>✔ Recolección a domicilio</span><span>✔ Rastreo en línea</span><span>✔ Atención personalizada</span></div>
+  </div>
+
+  <div class="card" id="cotizar">
+    <div class="tabs"><button class="on" data-t="q">Cotizar</button><button data-t="t">Rastrear</button></div>
+    <div class="pane on" id="q">
+      <div class="two">
+        <div><label>Origen</label><select id="from"></select></div>
+        <div><label>Destino</label><select id="to"></select></div>
+      </div>
+      <div class="two">
+        <div><label>Peso (kg)</label><input id="kg" type="number" min="0.5" step="0.5" value="5"></div>
+        <div><label>Servicio</label><select id="svc"><option value="1">Económico</option><option value="1.6">Express</option></select></div>
+      </div>
+      <div class="res" id="res"><span style="font-size:.8rem;color:var(--mute)">Estimado desde</span><div class="p" id="price"></div><small id="eta"></small></div>
+      <button class="btn btn-o" id="calc">Calcular precio</button>
+      <a class="btn btn-g" id="waQuote" href="#">Confirmar por WhatsApp</a>
+      <p class="note">* Precio referencial. La cotización final depende de medidas, contenido y aduana.</p>
+    </div>
+    <div class="pane" id="t">
+      <label>Número de guía</label>
+      <input id="guide" placeholder="Ej: OGC123456">
+      <button class="btn btn-o" id="track">Rastrear paquete</button>
+      <ul class="timeline" id="tl"></ul>
+      <p class="note">Demostración visual: conecta aquí tu sistema de rastreo real.</p>
+    </div>
+  </div>
+</div></div>
+
+<div class="stats"><div class="wrap grid3">
+  <div><b>+10.000</b><span>envíos entregados</span></div>
+  <div><b>24-72h</b><span>servicio express</span></div>
+  <div><b>100%</b><span>rastreo en línea</span></div>
+  <div><b>7 días</b><span>atención por WhatsApp</span></div>
+</div></div>
+
+<section id="servicios"><div class="wrap">
+  <div class="sec-h"><h2>Todo lo que necesitas para enviar</h2><p>Soluciones para personas, tiendas online y empresas.</p></div>
+  <div class="grid3">
+    <div class="svc"><div class="ico">✈️</div><h3>Courier aéreo</h3><p>Paquetes y documentos con entrega rápida y rastreo desde la recolección.</p></div>
+    <div class="svc"><div class="ico">🚢</div><h3>Carga marítima</h3><p>La opción más económica para volumen, cajas grandes y mudanzas.</p></div>
+    <div class="svc"><div class="ico">🛒</div><h3>Compras online</h3><p>Compra en tiendas del exterior, recibe en nuestro casillero y te lo enviamos.</p></div>
+    <div class="svc"><div class="ico">🏢</div><h3>Para empresas</h3><p>Tarifas por volumen, facturación y ejecutivo de cuenta dedicado.</p></div>
+    <div class="svc"><div class="ico">📑</div><h3>Gestión aduanera</h3><p>Te guiamos con documentos y trámites para que tu carga llegue sin retrasos.</p></div>
+    <div class="svc"><div class="ico">🛡️</div><h3>Seguro de carga</h3><p>Protege el valor de tu mercancía durante todo el trayecto.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="como"><div class="wrap">
+  <div class="sec-h"><h2>Enviar es así de simple</h2><p>Cuatro pasos y listo.</p></div>
+  <div class="steps">
+    <div class="step"><h3>Cotiza</h3><p>Indica origen, destino y peso. Recibe precio al instante.</p></div>
+    <div class="step"><h3>Confirma</h3><p>Un asesor valida los datos contigo por WhatsApp.</p></div>
+    <div class="step"><h3>Recogemos</h3><p>Pasamos por tu paquete o lo dejas en nuestro punto.</p></div>
+    <div class="step"><h3>Rastrea y recibe</h3><p>Sigue cada etapa hasta la entrega en destino.</p></div>
+  </div>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap">
+  <div class="sec-h"><h2>Preguntas frecuentes</h2></div>
+  <div class="faq">
+    <details><summary>¿Cuánto tarda un envío?</summary><p>El servicio express toma de 24 a 72 horas según destino; el económico y el marítimo tienen plazos mayores. Un asesor te confirma la fecha estimada.</p></details>
+    <details><summary>¿Qué no puedo enviar?</summary><p>Productos prohibidos o restringidos por aduana y aerolíneas (inflamables, armas, perecederos, etc.). Consúltanos antes de enviar.</p></details>
+    <details><summary>¿Cómo se calcula el precio?</summary><p>Por peso real o volumétrico, el que sea mayor, más el servicio elegido.</p></details>
+    <details><summary>¿Puedo rastrear mi paquete?</summary><p>Sí, con tu número de guía en esta misma página.</p></details>
+    <details><summary>¿Cómo pago?</summary><p>Te indicamos los medios de pago disponibles al confirmar tu cotización.</p></details>
+  </div>
+</div></section>
+
+<section id="contacto" style="padding-top:0"><div class="wrap">
+  <div class="final">
+    <h2>¿Listo para enviar?</h2>
+    <p>Escríbenos y te respondemos en minutos.</p>
+    <a class="btn btn-w" id="waFinal" href="#">💬 Cotizar por WhatsApp</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap fgrid">
+  <div><div class="logo" style="color:#fff">O Globo <b>Cargo</b></div><p style="margin-top:8px">Envíos internacionales de confianza.</p></div>
+  <div id="contactInfo"></div>
+  <div>© <span id="yr"></span> O Globo Cargo</div>
+</div></footer>
+
+<a class="wa" id="waFloat" href="#">💬 WhatsApp</a>
+
+<script>
+/* ===== EDITA AQUÍ TUS DATOS REALES ===== */
+const CFG={
+  whatsapp:"570000000000",           // número con código de país, sin + ni espacios
+  email:"ventas@oglobocargo.com",
+  paises:["Estados Unidos","Colombia","México","Brasil","Panamá","España","Chile","Perú"],
+  tarifaBaseKg:6.5,                  // USD por kg (referencial)
+  minimo:15,
+  dias:{eco:"7–12 días hábiles",exp:"2–4 días hábiles"}
+};
+/* ======================================= */
+const $=s=>document.querySelector(s);
+const wa=t=>`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t)}`;
+["from","to"].forEach((id,i)=>{$("#"+id).innerHTML=CFG.paises.map(p=>`<option>${p}</option>`).join("");$("#"+id).selectedIndex=i});
+["#waHero","#waFinal","#waFloat"].forEach(s=>$(s).href=wa("Hola, quiero cotizar un envío con O Globo Cargo."));
+$("#contactInfo").innerHTML=`<p>WhatsApp: +${CFG.whatsapp}</p><p>${CFG.email}</p>`;
+$("#yr").textContent=new Date().getFullYear();
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tabs button,.pane").forEach(e=>e.classList.remove("on"));
+  b.classList.add("on");$("#"+b.dataset.t).classList.add("on")});
+let last="";
+function calc(){
+  const kg=Math.max(.5,+$("#kg").value||0),m=+$("#svc").value;
+  const price=Math.max(CFG.minimo,kg*CFG.tarifaBaseKg*m);
+  $("#price").textContent="USD "+price.toFixed(2);
+  $("#eta").textContent="Entrega estimada: "+(m>1?CFG.dias.exp:CFG.dias.eco);
+  $("#res").style.display="block";
+  last=`Hola, quiero enviar ${kg} kg de ${$("#from").value} a ${$("#to").value} (${m>1?"Express":"Económico"}). Estimado: USD ${price.toFixed(2)}.`;
+  $("#waQuote").href=wa(last);
+}
+$("#calc").onclick=calc;
+$("#waQuote").href=wa("Hola, quiero cotizar un envío.");
+$("#track").onclick=()=>{
+  const g=$("#guide").value.trim();if(!g)return;
+  const st=["Guía creada","Recolectado","En tránsito internacional","En aduana","En reparto","Entregado"];
+  const n=2+(g.length%3);
+  $("#tl").innerHTML=st.map((s,i)=>`<li class="${i<=n?"d":""}">${s}</li>`).join("");
+  $("#tl").style.display="block";
+};
+</script>
+</body>
+</html>
